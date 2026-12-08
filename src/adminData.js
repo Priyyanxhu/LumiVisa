@@ -1,0 +1,322 @@
+import { buildChecklistSections } from "./data";
+
+export const APPLICATION_STATUSES = [
+  "New",
+  "Docs Under Review",
+  "Re-upload Requested",
+  "Ready for VFS",
+  "Approved",
+  "Rejected",
+];
+
+export const PAYMENT_STATUSES = ["Paid", "Pending", "Refunded"];
+
+function createDocStates(category, duration, verifiedCount, rejectedIds = {}) {
+  const sections = buildChecklistSections(category, duration);
+  const allItems = sections.flatMap((s) => s.items);
+  const map = {};
+  allItems.forEach((item, index) => {
+    if (rejectedIds[item.id]) {
+      map[item.id] = {
+        status: "Rejected",
+        comment: rejectedIds[item.id],
+        fileName: `${item.id}_scan.pdf`,
+      };
+    } else if (index < verifiedCount) {
+      map[item.id] = {
+        status: "Verified",
+        comment: "",
+        fileName: `${item.id}_verified.pdf`,
+      };
+    } else {
+      map[item.id] = {
+        status: "Pending",
+        comment: "",
+        fileName: `${item.id}_upload.pdf`,
+      };
+    }
+  });
+  return map;
+}
+
+export const INITIAL_APPLICATIONS = [
+  {
+    id: "FR-2026-1084",
+    fullName: "Aarav Sharma",
+    email: "aarav.sharma@unic.ac.cy",
+    phone: "+357 99 412 880",
+    passportNumber: "Z4829104",
+    nationality: "Indian",
+    cyprusAddress: "28 Makedonitissas Ave, Engomi, 2417 Nicosia, Cyprus",
+    category: "student",
+    categoryDetails: {
+      institution: "University of Nicosia (UNIC)",
+      studentId: "U24N1092",
+    },
+    duration: 15,
+    arrivalDate: "2026-12-22",
+    departureDate: "2027-01-05",
+    purpose: "Tourism (Schengen Type C)",
+    officialFee: 90,
+    serviceFee: 45,
+    addonFee: 29,
+    feePaid: 164,
+    paymentStatus: "Paid",
+    paymentMethod: "Credit / Debit Card",
+    status: "Docs Under Review",
+    submittedAt: "2026-12-05",
+    docs: createDocStates("student", 15, 14, {
+      attendance_cert: "Please upload stamped attendance certificate for Fall 2026.",
+    }),
+  },
+  {
+    id: "FR-2026-1083",
+    fullName: "Chinedu Okafor",
+    email: "c.okafor@euc.ac.cy",
+    phone: "+357 96 774 312",
+    passportNumber: "A1940281",
+    nationality: "Nigerian",
+    cyprusAddress: "14 Diogenous Str, Apt 302, 2404 Engomi, Nicosia, Cyprus",
+    category: "student",
+    categoryDetails: {
+      institution: "European University Cyprus",
+      studentId: "EUC-2025-884",
+    },
+    duration: 30,
+    arrivalDate: "2026-12-28",
+    departureDate: "2027-01-26",
+    purpose: "Tourism (Schengen Type C)",
+    officialFee: 90,
+    serviceFee: 55,
+    addonFee: 39,
+    feePaid: 184,
+    paymentStatus: "Paid",
+    paymentMethod: "Apple Pay / Google Pay",
+    status: "Ready for VFS",
+    submittedAt: "2026-12-04",
+    docs: createDocStates("student", 30, 17),
+  },
+  {
+    id: "FR-2026-1082",
+    fullName: "Elena Georgiou",
+    email: "elena.g@limassoltech.cy",
+    phone: "+357 99 551 904",
+    passportNumber: "P8831209",
+    nationality: "Ukrainian",
+    cyprusAddress: "92 Spyrou Kyprianou Ave, 4003 Limassol, Cyprus",
+    category: "employee",
+    categoryDetails: {
+      companyName: "Limassol FinTech Systems Ltd",
+      designation: "Senior Product Analyst",
+    },
+    duration: 60,
+    arrivalDate: "2027-01-10",
+    departureDate: "2027-03-10",
+    purpose: "Tourism (Schengen Type C)",
+    officialFee: 90,
+    serviceFee: 69,
+    addonFee: 49,
+    feePaid: 208,
+    paymentStatus: "Paid",
+    paymentMethod: "Credit / Debit Card",
+    status: "Approved",
+    submittedAt: "2026-12-02",
+    docs: createDocStates("employee", 60, 16),
+  },
+  {
+    id: "FR-2026-1081",
+    fullName: "Bilal Ahmed Khan",
+    email: "bilal.khan@ciu.edu.cy",
+    phone: "+357 97 302 411",
+    passportNumber: "PK7291044",
+    nationality: "Pakistani",
+    cyprusAddress: "45 Archbishop Makarios III Ave, 1070 Nicosia, Cyprus",
+    category: "student",
+    categoryDetails: {
+      institution: "UCLan Cyprus (Larnaca)",
+      studentId: "UCL-CY-4491",
+    },
+    duration: 15,
+    arrivalDate: "2026-12-19",
+    departureDate: "2027-01-02",
+    purpose: "Tourism (Schengen Type C)",
+    officialFee: 90,
+    serviceFee: 45,
+    addonFee: 0,
+    feePaid: 135,
+    paymentStatus: "Paid",
+    paymentMethod: "Bank Transfer",
+    status: "Re-upload Requested",
+    submittedAt: "2026-12-01",
+    docs: createDocStates("student", 15, 11, {
+      bank_balance: "Bank balance certificate must be stamped within 7 days.",
+      travel_insurance: "Coverage shows €20,000; minimum €30,000 required.",
+    }),
+  },
+  {
+    id: "FR-2026-1080",
+    fullName: "Nadia Al-Mansoor",
+    email: "nadia@medconsulting.cy",
+    phone: "+357 99 814 220",
+    passportNumber: "LB4401928",
+    nationality: "Lebanese",
+    cyprusAddress: "18 Grigori Afxentiou, 6023 Larnaca, Cyprus",
+    category: "self_employed",
+    categoryDetails: {
+      businessName: "Mediterranean Design Studio CY",
+      businessRegNo: "HE 419280",
+    },
+    duration: 90,
+    arrivalDate: "2027-01-15",
+    departureDate: "2027-04-14",
+    purpose: "Tourism (Schengen Type C)",
+    officialFee: 90,
+    serviceFee: 79,
+    addonFee: 59,
+    feePaid: 228,
+    paymentStatus: "Paid",
+    paymentMethod: "Credit / Debit Card",
+    status: "New",
+    submittedAt: "2026-12-06",
+    docs: createDocStates("self_employed", 90, 6),
+  },
+  {
+    id: "FR-2026-1079",
+    fullName: "Rohan Deshmukh",
+    email: "rohan.d@cyprusmaritime.com",
+    phone: "+357 96 118 742",
+    passportNumber: "M9920143",
+    nationality: "Indian",
+    cyprusAddress: "7 Gladstonos Str, 3041 Limassol, Cyprus",
+    category: "employee",
+    categoryDetails: {
+      companyName: "Aegean Maritime Services",
+      designation: "Operations Coordinator",
+    },
+    duration: 30,
+    arrivalDate: "2027-01-04",
+    departureDate: "2027-02-02",
+    purpose: "Tourism (Schengen Type C)",
+    officialFee: 90,
+    serviceFee: 55,
+    addonFee: 39,
+    feePaid: 184,
+    paymentStatus: "Paid",
+    paymentMethod: "Apple Pay / Google Pay",
+    status: "Docs Under Review",
+    submittedAt: "2026-12-05",
+    docs: createDocStates("employee", 30, 12),
+  },
+  {
+    id: "FR-2026-1078",
+    fullName: "Mei-Ling Chen",
+    email: "meiling.chen@frederick.ac.cy",
+    phone: "+357 99 662 091",
+    passportNumber: "CN5182904",
+    nationality: "Chinese",
+    cyprusAddress: "12 Yianni Kranidioti, 1065 Nicosia, Cyprus",
+    category: "student",
+    categoryDetails: {
+      institution: "Frederick University Cyprus",
+      studentId: "FRD-2026-312",
+    },
+    duration: 30,
+    arrivalDate: "2026-12-24",
+    departureDate: "2027-01-22",
+    purpose: "Tourism (Schengen Type C)",
+    officialFee: 90,
+    serviceFee: 55,
+    addonFee: 39,
+    feePaid: 184,
+    paymentStatus: "Paid",
+    paymentMethod: "Credit / Debit Card",
+    status: "Approved",
+    submittedAt: "2026-11-29",
+    docs: createDocStates("student", 30, 17),
+  },
+  {
+    id: "FR-2026-1077",
+    fullName: "Tariq Al-Sayed",
+    email: "tariq.sayed@paphosresidences.cy",
+    phone: "+357 97 889 102",
+    passportNumber: "JO3319482",
+    nationality: "Jordanian",
+    cyprusAddress: "33 Poseidonos Ave, 8042 Paphos, Cyprus",
+    category: "other",
+    categoryDetails: {
+      arcNumber: "ARC-8841209",
+    },
+    duration: 15,
+    arrivalDate: "2026-12-20",
+    departureDate: "2027-01-03",
+    purpose: "Tourism (Schengen Type C)",
+    officialFee: 90,
+    serviceFee: 45,
+    addonFee: 0,
+    feePaid: 135,
+    paymentStatus: "Refunded",
+    paymentMethod: "Credit / Debit Card",
+    status: "Rejected",
+    submittedAt: "2026-11-27",
+    docs: createDocStates("other", 15, 9, {
+      residence_permit: "Cyprus ARC expires in 45 days; minimum 90 days validity required.",
+    }),
+  },
+];
+
+export const INITIAL_TRANSACTIONS = INITIAL_APPLICATIONS.map((app, index) => ({
+  txId: `TXN-FR-${9041 + index}`,
+  applicationId: app.id,
+  applicantName: app.fullName,
+  durationTier: `${app.duration} Days`,
+  amount: app.feePaid,
+  officialFee: app.officialFee,
+  serviceFee: app.serviceFee + app.addonFee,
+  method: app.paymentMethod,
+  status: app.paymentStatus,
+  date: app.submittedAt,
+}));
+
+export const INITIAL_STAFF = [
+  {
+    id: "staff-1",
+    name: "Sophia Papadopoulou",
+    role: "Lead Schengen Visa Officer",
+    desk: "Nicosia VFS Desk",
+    status: "Active",
+  },
+  {
+    id: "staff-2",
+    name: "Marc Lefèvre",
+    role: "France Consulate Liaison",
+    desk: "Nicosia / Limassol",
+    status: "Active",
+  },
+  {
+    id: "staff-3",
+    name: "Andreas Christou",
+    role: "Student Dossier Auditor",
+    desk: "Cyprus Universities",
+    status: "Active",
+  },
+];
+
+export const INITIAL_PORTAL_SETTINGS = {
+  supportEmail: "france-desk@tripgation.com",
+  supportPhone: "+357 22 000 842",
+  processingEstimate: "~15 Working Days",
+  vfsLocation: "Nicosia VFS Center, Cyprus",
+  minInsuranceEur: 30000,
+  autoAuditEnabled: true,
+};
+
+export const INITIAL_SUPPORT_TICKETS = [
+  {
+    id: "SUP-4102",
+    name: "Aarav Sharma",
+    email: "aarav.sharma@unic.ac.cy",
+    message: "Can I submit my Fall 2026 stamped attendance sheet at VFS Nicosia?",
+    status: "Open",
+    createdAt: "2026-12-06",
+  },
+];
