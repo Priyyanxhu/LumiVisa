@@ -9,23 +9,23 @@
   }
 
   body {
-    background-color: #f5f7fb;
-    @apply font-sans text-[#0F2454] antialiased;
+    background-color: #fbfcff;
+    @apply font-sans text-[#1A2340] antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   ::selection {
-    background: rgba(239, 31, 58, 0.16);
-    color: #0f2454;
+    background: rgba(255, 32, 69, 0.16);
+    color: #14206b;
   }
 
   :focus-visible {
-    outline: 2px solid #ef1f3a;
+    outline: 2px solid #ff2045;
     outline-offset: 2px;
   }
 
   section[id] {
-    scroll-margin-top: 136px;
+    scroll-margin-top: 148px;
   }
 }
 

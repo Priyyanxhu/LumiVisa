@@ -60,9 +60,6 @@ export default function AdminOverview({
 
   const categoryColors = {
     student: "#2563EB",
-    employee: "#10B981",
-    self_employed: "#F59E0B",
-    other: "#64748B",
   };
 
   const categoryStats = APPLICANT_CATEGORIES.map((cat) => {

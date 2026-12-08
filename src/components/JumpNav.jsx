@@ -13,9 +13,9 @@ export default function JumpNav({ activePage, onSelectPage, onOpenTrack }) {
   return (
     <div
       id="subnav-tabs"
-      className="border-b border-[#E3E8F2] bg-white"
+      className="sticky top-[76px] z-40 border-b border-[#E2E7F4] bg-white"
     >
-      <div className="flex w-full items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-5">
         <nav
           aria-label="Page sections"
           className="no-scrollbar -ml-3 flex gap-1 overflow-x-auto"
@@ -27,15 +27,15 @@ export default function JumpNav({ activePage, onSelectPage, onOpenTrack }) {
                 key={item.id}
                 type="button"
                 onClick={() => onSelectPage(item.id)}
-                className={`relative shrink-0 whitespace-nowrap px-3.5 py-3.5 text-[13px] font-semibold transition ${
+                className={`relative shrink-0 whitespace-nowrap px-3.5 py-4 text-[13.5px] font-semibold transition ${
                   isActive
-                    ? "text-[#EF1F3A]"
-                    : "text-[#475569] hover:text-[#0F2454]"
+                    ? "text-[#FF2045]"
+                    : "text-[#5C6488] hover:text-[#14206B]"
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute inset-x-2 bottom-0 h-[2.5px] rounded-full bg-[#EF1F3A]" />
+                  <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-[#FF2045]" />
                 )}
               </button>
             );
@@ -45,9 +45,9 @@ export default function JumpNav({ activePage, onSelectPage, onOpenTrack }) {
         <button
           type="button"
           onClick={onOpenTrack}
-          className="hidden shrink-0 items-center gap-1.5 rounded-xl border border-[#E3E8F2] bg-white px-4 py-1.5 text-[12.5px] font-bold text-[#0F2454] shadow-sm transition hover:border-slate-300 hover:bg-slate-50 sm:inline-flex"
+          className="hidden shrink-0 items-center gap-1.5 rounded-[10px] border border-[#E2E7F4] bg-white px-4 py-2 text-[12.5px] font-bold text-[#14206B] shadow-sm transition hover:border-slate-300 hover:bg-[#F6F9FF] sm:inline-flex"
         >
-          <Search size={13.5} className="text-[#475569]" />
+          <Search size={13.5} className="text-[#5C6488]" />
           Track Application
         </button>
       </div>

@@ -31,8 +31,8 @@ export default function ProcessTimeline({
     <section id="process" className="space-y-5">
       <SectionHeader
         eyebrow="Application Process"
-        title="How your France Tourist Visa is processed"
-        subtitle="A clear 5-step workflow tailored for Cyprus residents and students — from online registration to VFS Nicosia submission and passport collection."
+        title="How your France Student Tour Visa is processed"
+        subtitle="A clear 5-step workflow tailored exclusively for students in Cyprus touring France — from online registration to VFS Nicosia biometrics and passport collection."
         right={
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E3E8F2] bg-white px-3.5 py-1.5 text-[11.5px] font-bold text-[#0F2454] shadow-sm">
             <Clock3 size={13} className="text-[#1745C8]" />

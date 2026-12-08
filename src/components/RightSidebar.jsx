@@ -1,8 +1,21 @@
-import { ArrowRight, FileCheck2, Info, Plane } from "lucide-react";
-import { SCHENGEN_VISA_FEE_EUR, formatEUR, getCategoryConfig } from "../data";
+import {
+  ArrowRight,
+  CalendarDays,
+  Clock3,
+  Euro,
+  FileCheck2,
+  GraduationCap,
+  Info,
+  Plane,
+  ShieldPlus,
+  Ticket,
+} from "lucide-react";
+import { SCHENGEN_VISA_FEE_EUR, formatEUR } from "../data";
+
+const CARD_SHADOW =
+  "shadow-[0_1px_2px_rgba(20,32,107,0.04),0_8px_26px_rgba(20,32,107,0.06)]";
 
 export default function RightSidebar({
-  category,
   duration,
   onStartApplication,
   onOpenTrack,
@@ -10,107 +23,127 @@ export default function RightSidebar({
   processingEstimate = "~15 Working Days",
   minInsuranceEur = 30000,
 }) {
-  const categoryConfig = getCategoryConfig(category);
+  const keyRows = [
+    {
+      icon: Ticket,
+      label: "Visa Type",
+      value: "Student Tour (Type C)",
+    },
+    {
+      icon: GraduationCap,
+      label: "Eligible Applicants",
+      value: "Cyprus Students Only",
+    },
+    {
+      icon: CalendarDays,
+      label: "Tour Duration",
+      value: `${duration} Days (15–90 Options)`,
+    },
+    {
+      icon: Clock3,
+      label: "Processing Time",
+      value: processingEstimate,
+    },
+    {
+      icon: Euro,
+      label: "Official Schengen Fee",
+      value: `${formatEUR(officialFee)} per student`,
+    },
+    {
+      icon: ShieldPlus,
+      label: "Insurance Cover",
+      value: `Min. ${formatEUR(minInsuranceEur)} Schengen`,
+    },
+  ];
 
   return (
-    <aside className="space-y-3.5" aria-label="France Tourist Visa Summary">
-      {/* Card 1: Planning a Trip to France? (Cool Ice-Blue Card) */}
-      <div className="rounded-2xl border border-[#DCE5F5] bg-[#EEF3FB] p-4 text-center shadow-sm">
-        <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#FDE8EC] text-[#EF1F3A]">
-          <FileCheck2 size={18} />
-        </span>
-        <h3 className="mt-2.5 font-display text-[16px] font-extrabold text-[#0F2454]">
-          Planning a Trip to France?
-        </h3>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#475569]">
-          Let us help you with a smooth France Tourist Visa process and a
-          hassle-free Schengen application from Cyprus.
+    <aside
+      className="space-y-[18px] lg:sticky lg:top-[150px]"
+      aria-label="France Student Tour Visa Summary"
+    >
+      {/* Card 1: Planning a Trip to France? (#EEF3FD matching Tripgation) */}
+      <div
+        className={`rounded-2xl border border-[#DAE4FB] bg-[#EEF3FD] p-[22px] text-center ${CARD_SHADOW}`}
+      >
+        <div className="flex items-center justify-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFE1E7] text-[#FF2045]">
+            <FileCheck2 size={16} />
+          </span>
+          <h3 className="font-display text-[16px] font-extrabold text-[#14206B]">
+            Planning a Trip to France?
+          </h3>
+        </div>
+        <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#5C6488]">
+          Let us help you with a smooth France student tour visa process and a
+          hassle-free Schengen travel experience.
         </p>
         <button
           type="button"
           onClick={onStartApplication}
-          className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#EF1F3A] px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-[#D91630]"
+          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-[11px] bg-[#FF2045] px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-[#D10F34]"
         >
           Apply Now
           <ArrowRight size={15} />
         </button>
       </div>
 
-      {/* Card 2: Key Information (White Hairline Table Card) */}
-      <div className="rounded-2xl border border-[#E3E8F2] bg-white p-4 shadow-sm">
+      {/* Card 2: Key Information (White Card with Blue Circle Icon & Row Icons) */}
+      <div
+        className={`rounded-2xl border border-[#E2E7F4] bg-white p-[22px] ${CARD_SHADOW}`}
+      >
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1745C8] text-white">
-            <Info size={14} />
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1F52D9] text-white">
+            <Info size={15} />
           </span>
-          <h3 className="font-display text-[15.5px] font-extrabold text-[#0F2454]">
+          <h3 className="font-display text-[16px] font-extrabold text-[#17307E]">
             Key Information
           </h3>
         </div>
 
-        <dl className="mt-3 divide-y divide-slate-100 text-[12px]">
-          <div className="flex items-center justify-between gap-3 py-2">
-            <dt className="text-[#5B667A]">Visa Type</dt>
-            <dd className="text-right font-bold text-[#0F2454]">
-              Tourist Visa (Type C)
-            </dd>
-          </div>
-          <div className="flex items-center justify-between gap-3 py-2">
-            <dt className="text-[#5B667A]">Applying From</dt>
-            <dd className="text-right font-bold text-[#0F2454]">
-              Cyprus ({categoryConfig.label})
-            </dd>
-          </div>
-          <div className="flex items-center justify-between gap-3 py-2">
-            <dt className="text-[#5B667A]">Stay Duration</dt>
-            <dd className="text-right font-bold tabular-nums text-[#0F2454]">
-              {duration} Days (15–90 Options)
-            </dd>
-          </div>
-          <div className="flex items-center justify-between gap-3 py-2">
-            <dt className="text-[#5B667A]">Processing Time</dt>
-            <dd className="text-right font-bold text-[#0F2454]">
-              {processingEstimate}
-            </dd>
-          </div>
-          <div className="flex items-center justify-between gap-3 py-2">
-            <dt className="text-[#5B667A]">Official Schengen Fee</dt>
-            <dd className="text-right font-bold tabular-nums text-[#0F2454]">
-              {formatEUR(officialFee)} per applicant
-            </dd>
-          </div>
-          <div className="flex items-center justify-between gap-3 pt-2">
-            <dt className="text-[#5B667A]">Insurance Cover</dt>
-            <dd className="text-right font-bold tabular-nums text-[#0F2454]">
-              Min. {formatEUR(minInsuranceEur)} Schengen
-            </dd>
-          </div>
+        <dl className="mt-3.5 divide-y divide-[#EEF2FA] text-[12.5px]">
+          {keyRows.map((row) => (
+            <div
+              key={row.label}
+              className="flex items-center justify-between gap-3 py-2.5 last:pb-0"
+            >
+              <dt className="flex items-center gap-2 text-[#5C6488]">
+                <row.icon size={13.5} className="shrink-0 text-[#1F52D9]" />
+                <span>{row.label}</span>
+              </dt>
+              <dd className="text-right font-bold tabular-nums text-[#14206B]">
+                {row.value}
+              </dd>
+            </div>
+          ))}
         </dl>
       </div>
 
-      {/* Card 3: Start Your France Journey with Confidence (Blush-Pink Card) */}
-      <div className="rounded-2xl border border-[#FDE2E7] bg-[#FFF3F5] p-4 text-center shadow-sm">
-        <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#EF1F3A] shadow-sm">
+      {/* Card 3: Start Your France Journey with Confidence (#FFF1F3 matching Tripgation) */}
+      <div
+        className={`rounded-2xl border border-[#FFD4DC] bg-[#FFF1F3] p-[22px] text-center ${CARD_SHADOW}`}
+      >
+        <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#FF2045] text-white shadow-sm">
           <Plane size={17} />
         </span>
-        <h3 className="mt-2.5 font-display text-[15.5px] font-extrabold text-[#0F2454]">
+        <h3 className="mt-3 font-display text-[15.5px] font-extrabold leading-snug text-[#B80B2C]">
           Start Your France Journey with Confidence
         </h3>
-        <p className="mt-1.5 text-[12px] leading-relaxed text-[#475569]">
-          Guided Cyprus-to-France tourist visa document verification, itinerary
-          review, and status tracking.
+        <p className="mt-2 text-[12.5px] leading-relaxed text-[#5C6488]">
+          Let our visa experts handle your student tour documentation while you
+          look forward to your trip.
         </p>
         <button
           type="button"
           onClick={onStartApplication}
-          className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#EF1F3A] px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-[#D91630]"
+          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-[11px] bg-[#FF2045] px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-[#D10F34]"
         >
-          Start Application
+          Start Student Application
           <ArrowRight size={15} />
         </button>
         <button
           type="button"
           onClick={onOpenTrack}
-          className="mt-2 w-full text-center text-[11.5px] font-semibold text-[#1745C8] hover:underline"
+          className="mt-2.5 w-full text-center text-[11.5px] font-semibold text-[#1F52D9] hover:underline"
         >
           Track Existing Application
         </button>

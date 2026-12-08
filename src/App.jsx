@@ -27,8 +27,8 @@ import {
   INITIAL_TRANSACTIONS,
 } from "./adminData";
 
-const DOCS_STORAGE_KEY = "tripgation-france-tourist-docs";
-const PORTAL_STATE_KEY = "tripgation-portal-state-v1";
+const DOCS_STORAGE_KEY = "tripgation-france-student-tour-docs";
+const PORTAL_STATE_KEY = "tripgation-portal-state-v2";
 
 const DEFAULT_PRICING_RULES = () =>
   VISA_DURATIONS.map((d) => ({
@@ -52,11 +52,6 @@ const DEFAULT_DRAFT = () => ({
     phone: "",
     collegeName: "",
     studentId: "",
-    companyName: "",
-    designation: "",
-    businessName: "",
-    businessRegNo: "",
-    arcNumber: "",
     arrivalDate: "",
   },
   uploads: {},
@@ -392,17 +387,10 @@ export default function App() {
       });
     });
 
-    const categoryDetails =
-      appCat === "student"
-        ? { institution: form.collegeName, studentId: form.studentId }
-        : appCat === "employee"
-          ? { companyName: form.companyName, designation: form.designation }
-          : appCat === "self_employed"
-            ? {
-                businessName: form.businessName,
-                businessRegNo: form.businessRegNo || "Pending",
-              }
-            : { arcNumber: form.arcNumber || "Provided" };
+    const categoryDetails = {
+      institution: form.collegeName,
+      studentId: form.studentId,
+    };
 
     const travelerCount = Math.max(1, Number(appTravelers) || 1);
 
@@ -414,13 +402,13 @@ export default function App() {
       passportNumber: form.passportNumber.trim().toUpperCase(),
       nationality: form.nationality.trim(),
       cyprusAddress: `${form.cyprusAddress.trim()}, ${form.cyprusCity}, Cyprus`,
-      category: appCat,
+      category: "student",
       categoryDetails,
       duration: Number(appDur),
       travelers: travelerCount,
       arrivalDate: form.arrivalDate,
       departureDate: computeDepartureDate(form.arrivalDate, appDur),
-      purpose: "Tourism (Schengen Type C)",
+      purpose: "Tourism (Schengen Type C · Student Tour)",
       officialFee: fees.officialTotal,
       serviceFee: fees.serviceTotal,
       addonFee: fees.addonTotal,
@@ -505,7 +493,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F7FB]">
+    <div className="flex min-h-screen flex-col bg-[#FBFCFF]">
       <Header
         activePage={activePage}
         onSelectPage={selectPage}
@@ -518,8 +506,8 @@ export default function App() {
       />
 
       <Hero
-        category={category}
-        onCategoryChange={setCategory}
+        duration={duration}
+        onDurationChange={setDuration}
         officialFee={currentOfficialFee}
         processingEstimate={portalSettings.processingEstimate}
         minInsuranceEur={minInsuranceEur}
@@ -534,8 +522,8 @@ export default function App() {
         }}
       />
 
-      <main className="w-full flex-1 px-4 py-6 sm:px-6 lg:py-8">
-        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_330px]">
+      <main className="mx-auto w-full max-w-[1200px] flex-1 px-5 py-10 lg:pb-[54px] lg:pt-10">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0">
             {activePage === "overview" && (
               <OverviewSection

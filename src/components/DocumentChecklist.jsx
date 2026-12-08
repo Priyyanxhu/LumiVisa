@@ -3,21 +3,19 @@ import {
   Check,
   Download,
   ExternalLink,
+  GraduationCap,
   Info,
   Lightbulb,
   RotateCcw,
 } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import {
-  APPLICANT_CATEGORIES,
   VISA_DURATIONS,
   buildChecklistSections,
-  getCategoryConfig,
 } from "../data";
 
 export default function DocumentChecklist({
-  category,
-  onCategoryChange,
+  category = "student",
   duration,
   onDurationChange,
   checkedDocs,
@@ -36,14 +34,14 @@ export default function DocumentChecklist({
   const sections = useMemo(
     () =>
       buildChecklistSections(
-        category,
+        "student",
         duration,
         customDocs,
         optionalDocs,
         hiddenDocs,
         minInsuranceEur
       ),
-    [category, duration, customDocs, optionalDocs, hiddenDocs, minInsuranceEur]
+    [duration, customDocs, optionalDocs, hiddenDocs, minInsuranceEur]
   );
 
   const allItems = useMemo(
@@ -64,61 +62,80 @@ export default function DocumentChecklist({
       ? sections
       : sections.filter((section) => section.id === activeFilter);
 
-  const activeCategory = getCategoryConfig(category);
-
   return (
     <section id="documents" className="space-y-5">
       <SectionHeader
         eyebrow="Document Checklist"
-        title="France Tourist Visa Document Checklist"
-        subtitle={`Tailored for ${activeCategory.label} applicants in Cyprus (${duration}-day stay). Select your applicant profile and tick items off as you collect them.`}
+        title="France Student Tour Visa Document Checklist"
+        subtitle={`Tailored exclusively for enrolled students in Cyprus traveling to France for tourism (${duration}-day stay). Tick items off as you prepare your dossier.`}
       />
 
-      {/* 4 Profile Category Cards (Tripgation Document Checklist Style) */}
-      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {APPLICANT_CATEGORIES.map((item) => {
-          const active = category === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onCategoryChange(item.id)}
-              className={`rounded-2xl border p-3.5 text-left transition ${
-                active
-                  ? "border-[#EF1F3A] bg-[#EF1F3A] text-white shadow-sm"
-                  : "border-[#E3E8F2] bg-white text-[#0F2454] hover:border-slate-300"
-              }`}
-            >
-              <p className="font-display text-[13.5px] font-extrabold">
-                {item.label}
+      {/* Student Tour Profile + 4 Duration Cards (Strictly Student France Tour) */}
+      <div className="rounded-2xl border border-[#DAE4FB] bg-[#EEF3FD] p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1F52D9] text-white">
+              <GraduationCap size={17} />
+            </span>
+            <div>
+              <p className="font-display text-[14px] font-extrabold text-[#14206B]">
+                Student France Tour (Schengen Type C)
               </p>
-              <p
-                className={`mt-0.5 text-[11px] ${
-                  active ? "text-white/90" : "text-[#5B667A]"
+              <p className="text-[12px] text-[#5C6488]">
+                Cyprus College / University Students · Select tour duration below
+              </p>
+            </div>
+          </div>
+          <span className="rounded-full bg-[#FF2045] px-3 py-1 text-[11px] font-bold text-white">
+            Students Only
+          </span>
+        </div>
+
+        <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {VISA_DURATIONS.map((item) => {
+            const active = Number(duration) === item.days;
+            return (
+              <button
+                key={item.days}
+                type="button"
+                onClick={() => onDurationChange(item.days)}
+                className={`rounded-xl border p-3 text-left transition ${
+                  active
+                    ? "border-[#FF2045] bg-[#FF2045] text-white shadow-sm"
+                    : "border-[#E2E7F4] bg-white text-[#14206B] hover:border-[#1F52D9]"
                 }`}
               >
-                {item.badge}
-              </p>
-            </button>
-          );
-        })}
+                <p className="font-display text-[14px] font-extrabold tabular-nums">
+                  {item.label}
+                </p>
+                <p
+                  className={`mt-0.5 text-[11px] ${
+                    active ? "text-white/90" : "text-[#5C6488]"
+                  }`}
+                >
+                  {item.subtitle}
+                </p>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-2xl border border-[#E3E8F2] bg-white shadow-sm">
-        <div className="border-b border-[#E3E8F2] bg-[#F8FAFC] px-4 pb-4 pt-5 sm:px-5">
+      <div className="mt-5 overflow-hidden rounded-2xl border border-[#E2E7F4] bg-white shadow-[0_1px_2px_rgba(20,32,107,0.04),0_8px_26px_rgba(20,32,107,0.06)]">
+        <div className="border-b border-[#E2E7F4] bg-[#F6F9FF] px-4 pb-4 pt-5 sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="font-display text-[19px] font-extrabold leading-none tabular-nums text-[#0F2454]">
+              <span className="font-display text-[19px] font-extrabold leading-none tabular-nums text-[#14206B]">
                 {checkedCount} of {totalCount} Documents Checked
               </span>
-              <p className="mt-1 text-[11.5px] text-[#5B667A]">
+              <p className="mt-1 text-[11.5px] text-[#5C6488]">
                 Includes dynamic{" "}
-                <strong className="text-[#0F2454]">
-                  {activeCategory.label}
+                <strong className="text-[#14206B]">
+                  Cyprus Student
                 </strong>{" "}
                 &amp;{" "}
-                <strong className="text-[#0F2454]">
-                  {duration}-day itinerary
+                <strong className="text-[#14206B]">
+                  {duration}-day tour itinerary
                 </strong>{" "}
                 requirements
               </p>

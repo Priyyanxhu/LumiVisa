@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  ChevronDown,
   Headphones,
   Menu,
   Search,
@@ -32,46 +31,46 @@ export default function Header({
   };
 
   return (
-    <div className="w-full">
-      {/* Top Utility Bar */}
-      <div className="bg-[#081430] text-[11.5px] text-white/80">
-        <div className="flex h-9 w-full items-center justify-between gap-4 px-4 sm:px-6">
+    <>
+      {/* Top Utility Bar (scrolls naturally, matches #0B0B45 chrome) */}
+      <div className="w-full bg-[#0B0B45] text-[12px] text-white/85">
+        <div className="mx-auto flex h-10 w-full max-w-[1200px] items-center justify-between gap-4 px-6">
           <p className="flex items-center gap-1.5 truncate font-medium">
-            <Zap size={12} className="shrink-0 text-amber-400" />
+            <Zap size={13} className="shrink-0 text-[#F5A623]" />
             <span className="truncate">
-              Technology-Driven France Tourist Visa Portal · Cyprus
+              Technology-Driven France Student Tour Visa Portal · Cyprus
             </span>
           </p>
 
           <div className="hidden items-center gap-5 sm:flex">
             <span className="whitespace-nowrap text-white/75">
-              EUR · Schengen Type C · 15–90 Days
+              EUR · Student Tour Type C · 15–90 Days
             </span>
             <button
               type="button"
               onClick={onOpenSupport}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap text-white/90 transition hover:text-white"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-white/90 transition hover:text-[#F5A623]"
             >
-              <Headphones size={12.5} />
+              <Headphones size={13} />
               24×7 Support
             </button>
           </div>
         </div>
       </div>
 
-      {/* Main Sticky Header */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0D1B3E] shadow-md">
-        <div className="flex h-[68px] w-full items-center justify-between gap-4 px-4 sm:px-6">
+      {/* Main Sticky Header (matches #0D0E26 dark header + 1200px container) */}
+      <header className="sticky top-0 z-50 w-full border-b border-[#26284F] bg-[#0D0E26] shadow-md">
+        <div className="mx-auto flex h-[76px] w-full max-w-[1200px] items-center justify-between gap-4 px-6">
           <button
             type="button"
             onClick={() => handleLink("overview")}
-            className="flex shrink-0 flex-col rounded-xl bg-white px-3.5 py-1.5 text-left shadow-sm"
-            aria-label="Tripgation France Tourist Visa Portal"
+            className="flex shrink-0 flex-col rounded-xl bg-white px-4 py-1.5 text-left shadow-sm"
+            aria-label="Tripgation France Student Tour Visa Portal"
           >
-            <span className="flex items-baseline font-display text-[19px] font-extrabold leading-none tracking-tight">
-              <span className="text-[#0F2454]">Trip</span>
-              <span className="text-[#EF1F3A]">gation</span>
-              <span className="ml-0.5 text-[9px] font-bold text-[#0F2454]">
+            <span className="flex items-baseline font-display text-[20px] font-extrabold leading-none tracking-tight">
+              <span className="text-[#14206B]">Trip</span>
+              <span className="text-[#FF2045]">gation</span>
+              <span className="ml-0.5 text-[9px] font-bold text-[#14206B]">
                 ®
               </span>
             </span>
@@ -91,14 +90,13 @@ export default function Header({
                   key={item.id}
                   type="button"
                   onClick={() => handleLink(item.id)}
-                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-[13.5px] font-medium transition ${
+                  className={`whitespace-nowrap rounded-lg px-3 py-2 text-[13.5px] font-medium transition ${
                     active
-                      ? "bg-white/15 text-white"
-                      : "text-white/85 hover:bg-white/10 hover:text-white"
+                      ? "bg-white/12 text-white"
+                      : "text-[#EEF0FF]/85 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   {item.label}
-                  <ChevronDown size={13} className="text-white/50" />
                 </button>
               );
             })}
@@ -108,15 +106,15 @@ export default function Header({
             <button
               type="button"
               onClick={onOpenTrack}
-              aria-label="Track France Visa Application"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-white/85 transition hover:bg-white/10 hover:text-white"
+              aria-label="Track France Student Tour Visa Application"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-[#EEF0FF]/85 transition hover:bg-white/10 hover:text-white"
             >
               <Search size={17} />
             </button>
             <button
               type="button"
               onClick={onOpenApply}
-              className="whitespace-nowrap rounded-xl bg-[#EF1F3A] px-5 py-2 text-[13.5px] font-bold text-white shadow-sm transition hover:bg-[#D91630] active:scale-[0.98]"
+              className="whitespace-nowrap rounded-[11px] bg-[#FF2045] px-5 py-2.5 text-[13.5px] font-bold text-white shadow-sm transition hover:bg-[#D10F34] active:scale-[0.98]"
             >
               Apply Now
             </button>
@@ -133,7 +131,7 @@ export default function Header({
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-white/10 bg-[#0A1633] px-4 pb-5 pt-3 lg:hidden">
+          <div className="border-t border-[#26284F] bg-[#0B0B45] px-4 pb-5 pt-3 lg:hidden">
             <nav className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
                 <button
@@ -177,7 +175,7 @@ export default function Header({
                   setMobileOpen(false);
                   onOpenApply();
                 }}
-                className="rounded-xl bg-[#EF1F3A] px-3 py-2.5 text-[12.5px] font-bold text-white"
+                className="rounded-xl bg-[#FF2045] px-3 py-2.5 text-[12.5px] font-bold text-white"
               >
                 Apply Now
               </button>
@@ -185,6 +183,6 @@ export default function Header({
           </div>
         )}
       </header>
-    </div>
+    </>
   );
 }

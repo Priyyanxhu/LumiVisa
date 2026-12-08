@@ -14,8 +14,8 @@ const EXTRA_FAQS = [
     a: "Your Cyprus residence permit (ARC, Pink Slip, or Yellow Slip) must remain valid for at least 3 months after your intended return date from France so you can legally re-enter Cyprus.",
   },
   {
-    q: "Where do I submit my biometrics in Cyprus for a France Tourist Visa?",
-    a: "All Schengen Type C short-stay applications for France in Cyprus are lodged in person for biometric collection in Nicosia once your 4-part document checklist and itinerary are complete.",
+    q: "Where do I submit my biometrics in Cyprus for a France Student Tour Visa?",
+    a: "All Schengen Type C short-stay applications for France in Cyprus are lodged in person for biometric collection in Nicosia once your 4-part student document checklist and tour itinerary are complete.",
   },
 ];
 
@@ -54,8 +54,8 @@ export default function Faqs({
     <section id="faqs" className="space-y-6">
       <SectionHeader
         eyebrow="FAQ"
-        title="France Tourist Visa questions, answered"
-        subtitle="Common questions for residents and students applying for a France Schengen Short-Stay (Type C) tourist visa from Cyprus."
+        title="France Student Tour Visa questions, answered"
+        subtitle="Common questions for university and college students applying for a France Schengen Short-Stay (Type C) tour visa from Cyprus."
       />
 
       <div className="overflow-hidden rounded-2xl border border-[#E3E8F2] bg-white shadow-sm">
@@ -101,12 +101,12 @@ export default function Faqs({
 
       <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#DCE5F5] bg-[#EEF3FB] p-5 sm:flex-row sm:items-center">
         <div>
-          <h3 className="font-display text-[16px] font-extrabold text-[#0F2454]">
-            Ready to start your France Tourist Visa application?
+          <h3 className="font-display text-[16px] font-extrabold text-[#14206B]">
+            Ready to start your France Student Tour Visa application?
           </h3>
-          <p className="mt-1 text-[12.5px] text-[#5B667A]">
-            Proceed to the guided 3-step Schengen Type C application form or
-            track an existing submission.
+          <p className="mt-1 text-[12.5px] text-[#5C6488]">
+            Proceed to the guided 3-step Schengen Type C student tour
+            application form or track an existing submission.
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2.5">

@@ -134,44 +134,15 @@ export default function AdminReviewDrawer({
                 Category Profile ({categoryConfig.label})
               </p>
               <div className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-[12px]">
-                {application.category === "student" && (
-                  <>
-                    <p className="font-semibold text-slate-900">
-                      {application.categoryDetails?.institution}
-                    </p>
-                    <p className="mt-0.5 text-slate-500">
-                      Student ID:{" "}
-                      <span className="font-mono font-semibold text-slate-700">
-                        {application.categoryDetails?.studentId}
-                      </span>
-                    </p>
-                  </>
-                )}
-                {application.category === "employee" && (
-                  <>
-                    <p className="font-semibold text-slate-900">
-                      {application.categoryDetails?.companyName}
-                    </p>
-                    <p className="mt-0.5 text-slate-500">
-                      Role: {application.categoryDetails?.designation}
-                    </p>
-                  </>
-                )}
-                {application.category === "self_employed" && (
-                  <>
-                    <p className="font-semibold text-slate-900">
-                      {application.categoryDetails?.businessName}
-                    </p>
-                    <p className="mt-0.5 text-slate-500">
-                      Reg No: {application.categoryDetails?.businessRegNo}
-                    </p>
-                  </>
-                )}
-                {application.category === "other" && (
-                  <p className="font-semibold text-slate-900">
-                    ARC: {application.categoryDetails?.arcNumber}
-                  </p>
-                )}
+                <p className="font-semibold text-slate-900">
+                  {application.categoryDetails?.institution || "Cyprus University / College"}
+                </p>
+                <p className="mt-0.5 text-slate-500">
+                  Student ID:{" "}
+                  <span className="font-mono font-semibold text-slate-700">
+                    {application.categoryDetails?.studentId || "Pending"}
+                  </span>
+                </p>
               </div>
             </div>
 

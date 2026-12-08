@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import {
-  APPLICANT_CATEGORIES,
   VISA_DURATIONS,
   buildChecklistSections,
   computeFees,
@@ -88,11 +87,6 @@ export default function ApplicationFlow({
     phone: "",
     collegeName: "",
     studentId: "",
-    companyName: "",
-    designation: "",
-    businessName: "",
-    businessRegNo: "",
-    arcNumber: "",
     arrivalDate: "",
   });
 
@@ -251,22 +245,8 @@ export default function ApplicationFlow({
       setError("Please complete all required applicant and Cyprus address fields.");
       return;
     }
-    if (
-      category === "student" &&
-      (!form.collegeName.trim() || !form.studentId.trim())
-    ) {
-      setError("Please enter your Cyprus College / Institute Name and Student ID.");
-      return;
-    }
-    if (
-      category === "employee" &&
-      (!form.companyName.trim() || !form.designation.trim())
-    ) {
-      setError("Please enter your Company Name and Designation.");
-      return;
-    }
-    if (category === "self_employed" && !form.businessName.trim()) {
-      setError("Please enter your Registered Business Name.");
+    if (!form.collegeName.trim() || !form.studentId.trim()) {
+      setError("Please enter your Cyprus College / University Name and Student ID.");
       return;
     }
     setError("");
@@ -349,11 +329,11 @@ export default function ApplicationFlow({
     <section id="application" className="space-y-5">
       <SectionHeader
         eyebrow="Apply Online"
-        title="France Tourist Visa Application Form"
-        subtitle="Complete your Schengen Short-Stay (Type C) application from Cyprus, upload or confirm your documents, and submit payment."
+        title="France Student Tour Visa Application Form"
+        subtitle="Complete your Schengen Short-Stay (Type C) student tour application from Cyprus, upload or confirm your documents, and submit payment."
       />
 
-      <div className="mt-5 overflow-hidden rounded-2xl border border-[#E3E8F2] bg-white shadow-sm">
+      <div className="mt-5 overflow-hidden rounded-2xl border border-[#E2E7F4] bg-white shadow-[0_1px_2px_rgba(20,32,107,0.04),0_8px_26px_rgba(20,32,107,0.06)]">
         {submittedRef ? (
           <div className="p-6 sm:p-8">
             <div className="mx-auto max-w-xl text-center">
@@ -602,156 +582,56 @@ export default function ApplicationFlow({
                     </label>
                   </div>
 
-                  <div className="rounded-xl border border-[#E3E8F2] bg-[#F8FAFC] p-4">
-                    <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[#5B667A]">
-                      Applicant Category &amp; Conditional Details
-                    </p>
-                    <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-                      {APPLICANT_CATEGORIES.map((item) => {
-                        const active = category === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => setCategory(item.id)}
-                            className={`rounded-lg border px-2.5 py-2 text-[12px] font-bold transition ${
-                              active
-                                ? "border-[#EF1F3A] bg-[#EF1F3A] text-white shadow-sm"
-                                : "border-[#E3E8F2] bg-white text-[#0F2454] hover:border-slate-300"
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        );
-                      })}
+                  <div className="rounded-xl border border-[#DAE4FB] bg-[#EEF3FD]/70 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#14206B]">
+                        Student France Tour Eligibility (Cyprus)
+                      </p>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#FF2045] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
+                        <Lock size={10} />
+                        Students Only · France Tour
+                      </span>
                     </div>
 
-                    {category === "student" && (
-                      <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                        <label className="block">
-                          <span className="mb-1 block text-[11.5px] font-semibold text-[#0F2454]">
-                            College / University Name in Cyprus *
-                          </span>
-                          <input
-                            type="text"
-                            value={form.collegeName}
-                            onChange={(e) =>
-                              updateField("collegeName", e.target.value)
-                            }
-                            placeholder="e.g. University of Nicosia"
-                            className="w-full rounded-xl border border-[#E3E8F2] bg-white px-3 py-2 text-[12.5px] text-[#0F2454] focus:border-[#1745C8] focus:outline-none"
-                          />
-                        </label>
-                        <label className="block">
-                          <span className="mb-1 block text-[11.5px] font-semibold text-[#0F2454]">
-                            Student ID Number *
-                          </span>
-                          <input
-                            type="text"
-                            value={form.studentId}
-                            onChange={(e) =>
-                              updateField("studentId", e.target.value)
-                            }
-                            placeholder="e.g. U24N1092"
-                            className="w-full rounded-xl border border-[#E3E8F2] bg-white px-3 py-2 text-[12.5px] text-[#0F2454] focus:border-[#1745C8] focus:outline-none"
-                          />
-                        </label>
-                      </div>
-                    )}
-
-                    {category === "employee" && (
-                      <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                        <label className="block">
-                          <span className="mb-1 block text-[11.5px] font-semibold text-[#0F2454]">
-                            Company Name in Cyprus *
-                          </span>
-                          <input
-                            type="text"
-                            value={form.companyName}
-                            onChange={(e) =>
-                              updateField("companyName", e.target.value)
-                            }
-                            placeholder="e.g. Cyprus Tech Ltd"
-                            className="w-full rounded-xl border border-[#E3E8F2] bg-white px-3 py-2 text-[12.5px] text-[#0F2454] focus:border-[#1745C8] focus:outline-none"
-                          />
-                        </label>
-                        <label className="block">
-                          <span className="mb-1 block text-[11.5px] font-semibold text-[#0F2454]">
-                            Designation / Job Title *
-                          </span>
-                          <input
-                            type="text"
-                            value={form.designation}
-                            onChange={(e) =>
-                              updateField("designation", e.target.value)
-                            }
-                            placeholder="e.g. Software Engineer"
-                            className="w-full rounded-xl border border-[#E3E8F2] bg-white px-3 py-2 text-[12.5px] text-[#0F2454] focus:border-[#1745C8] focus:outline-none"
-                          />
-                        </label>
-                      </div>
-                    )}
-
-                    {category === "self_employed" && (
-                      <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                        <label className="block">
-                          <span className="mb-1 block text-[11.5px] font-semibold text-[#0F2454]">
-                            Registered Business Name *
-                          </span>
-                          <input
-                            type="text"
-                            value={form.businessName}
-                            onChange={(e) =>
-                              updateField("businessName", e.target.value)
-                            }
-                            placeholder="e.g. Mediterranean Consulting CY"
-                            className="w-full rounded-xl border border-[#E3E8F2] bg-white px-3 py-2 text-[12.5px] text-[#0F2454] focus:border-[#1745C8] focus:outline-none"
-                          />
-                        </label>
-                        <label className="block">
-                          <span className="mb-1 block text-[11.5px] font-semibold text-[#0F2454]">
-                            Registration / VAT Number
-                          </span>
-                          <input
-                            type="text"
-                            value={form.businessRegNo}
-                            onChange={(e) =>
-                              updateField("businessRegNo", e.target.value)
-                            }
-                            placeholder="e.g. HE 419280"
-                            className="w-full rounded-xl border border-[#E3E8F2] bg-white px-3 py-2 text-[12.5px] text-[#0F2454] focus:border-[#1745C8] focus:outline-none"
-                          />
-                        </label>
-                      </div>
-                    )}
-
-                    {category === "other" && (
-                      <div className="mt-3">
-                        <label className="block">
-                          <span className="mb-1 block text-[11.5px] font-semibold text-[#0F2454]">
-                            Cyprus Residence Permit / ARC Number
-                          </span>
-                          <input
-                            type="text"
-                            value={form.arcNumber}
-                            onChange={(e) =>
-                              updateField("arcNumber", e.target.value)
-                            }
-                            placeholder="e.g. ARC 1234567"
-                            className="w-full rounded-xl border border-[#E3E8F2] bg-white px-3 py-2 text-[12.5px] text-[#0F2454] focus:border-[#1745C8] focus:outline-none"
-                          />
-                        </label>
-                      </div>
-                    )}
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      <label className="block">
+                        <span className="mb-1 block text-[11.5px] font-semibold text-[#14206B]">
+                          College / University Name in Cyprus *
+                        </span>
+                        <input
+                          type="text"
+                          value={form.collegeName}
+                          onChange={(e) =>
+                            updateField("collegeName", e.target.value)
+                          }
+                          placeholder="e.g. University of Nicosia"
+                          className="w-full rounded-xl border border-[#E2E7F4] bg-white px-3 py-2 text-[12.5px] text-[#14206B] focus:border-[#1F52D9] focus:outline-none"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="mb-1 block text-[11.5px] font-semibold text-[#14206B]">
+                          Student ID Number *
+                        </span>
+                        <input
+                          type="text"
+                          value={form.studentId}
+                          onChange={(e) =>
+                            updateField("studentId", e.target.value)
+                          }
+                          placeholder="e.g. U24N1092"
+                          className="w-full rounded-xl border border-[#E2E7F4] bg-white px-3 py-2 text-[12.5px] text-[#14206B] focus:border-[#1F52D9] focus:outline-none"
+                        />
+                      </label>
+                    </div>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-3">
                     <div>
-                      <span className="mb-1 block text-[12px] font-semibold text-[#0F2454]">
-                        Purpose of Visit
+                      <span className="mb-1 block text-[12px] font-semibold text-[#14206B]">
+                        Visa Type &amp; Purpose
                       </span>
-                      <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-[13px] font-bold text-[#189C56]">
-                        <span>Tourism (Type C)</span>
+                      <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-[12.5px] font-bold text-[#16A34A]">
+                        <span>Student Tour (Type C)</span>
                         <Lock size={13} />
                       </div>
                     </div>
