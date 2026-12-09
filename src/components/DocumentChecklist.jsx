@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import {
+  Briefcase,
+  Building2,
   Check,
   Download,
   ExternalLink,
@@ -10,12 +12,21 @@ import {
 } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import {
+  APPLICANT_CATEGORIES,
   VISA_DURATIONS,
   buildChecklistSections,
+  getCategoryConfig,
 } from "../data";
+
+const CATEGORY_ICONS = {
+  student: GraduationCap,
+  employee: Briefcase,
+  self_employed: Building2,
+};
 
 export default function DocumentChecklist({
   category = "student",
+  onCategoryChange,
   duration,
   onDurationChange,
   checkedDocs,
@@ -31,17 +42,19 @@ export default function DocumentChecklist({
   const [activeFilter, setActiveFilter] = useState("all");
   const [openTip, setOpenTip] = useState(null);
 
+  const activeCategory = getCategoryConfig(category);
+
   const sections = useMemo(
     () =>
       buildChecklistSections(
-        "student",
+        category,
         duration,
         customDocs,
         optionalDocs,
         hiddenDocs,
         minInsuranceEur
       ),
-    [duration, customDocs, optionalDocs, hiddenDocs, minInsuranceEur]
+    [category, duration, customDocs, optionalDocs, hiddenDocs, minInsuranceEur]
   );
 
   const allItems = useMemo(
@@ -66,32 +79,64 @@ export default function DocumentChecklist({
     <section id="documents" className="space-y-5">
       <SectionHeader
         eyebrow="Document Checklist"
-        title="France Student Tour Visa Document Checklist"
-        subtitle={`Tailored exclusively for enrolled students in Cyprus traveling to France for tourism (${duration}-day stay). Tick items off as you prepare your dossier.`}
+        title="France Tourist Visa Document Checklist"
+        subtitle={`Tailored for ${activeCategory.label} applicants in Cyprus traveling to France for tourism (${duration}-day stay). Tick items off as you prepare your dossier.`}
       />
 
-      {/* Student Tour Profile + 4 Duration Cards (Strictly Student France Tour) */}
+      {/* Applicant Profile Selector + 4 Duration Cards */}
       <div className="rounded-2xl border border-[#DAE4FB] bg-[#EEF3FD] p-4 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1F52D9] text-white">
-              <GraduationCap size={17} />
-            </span>
-            <div>
-              <p className="font-display text-[14px] font-extrabold text-[#14206B]">
-                Student France Tour (Schengen Type C)
-              </p>
-              <p className="text-[12px] text-[#5C6488]">
-                Cyprus College / University Students · Select tour duration below
-              </p>
-            </div>
+          <div>
+            <p className="font-display text-[14px] font-extrabold text-[#14206B]">
+              Select Applicant Category &amp; Stay Duration
+            </p>
+            <p className="text-[12px] text-[#5C6488]">
+              Checklist dynamically adjusts for Cyprus Students, Employees, and Self-Employed applicants
+            </p>
           </div>
-          <span className="rounded-full bg-[#FF2045] px-3 py-1 text-[11px] font-bold text-white">
-            Students Only
+          <span className="rounded-full bg-[#14206B] px-3 py-1 text-[11px] font-bold text-white">
+            Schengen Type C
           </span>
         </div>
 
-        <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
+          {APPLICANT_CATEGORIES.map((item) => {
+            const active = category === item.id;
+            const Icon = CATEGORY_ICONS[item.id] || GraduationCap;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onCategoryChange?.(item.id)}
+                className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition ${
+                  active
+                    ? "border-[#1F52D9] bg-white shadow-sm ring-1 ring-[#1F52D9]"
+                    : "border-[#E2E7F4] bg-white/80 hover:border-[#1F52D9]/60 hover:bg-white"
+                }`}
+              >
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                    active
+                      ? "bg-[#1F52D9] text-white"
+                      : "bg-[#EEF3FD] text-[#14206B]"
+                  }`}
+                >
+                  <Icon size={15} />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-[13px] font-extrabold text-[#14206B]">
+                    {item.label}
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-[#5C6488]">
+                    {item.badge}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {VISA_DURATIONS.map((item) => {
             const active = Number(duration) === item.days;
             return (
@@ -131,11 +176,11 @@ export default function DocumentChecklist({
               <p className="mt-1 text-[11.5px] text-[#5C6488]">
                 Includes dynamic{" "}
                 <strong className="text-[#14206B]">
-                  Cyprus Student
+                  Cyprus {activeCategory.label}
                 </strong>{" "}
                 &amp;{" "}
                 <strong className="text-[#14206B]">
-                  {duration}-day tour itinerary
+                  {duration}-day travel itinerary
                 </strong>{" "}
                 requirements
               </p>

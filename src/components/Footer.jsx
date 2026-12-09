@@ -32,15 +32,15 @@ export default function Footer({
             <div className="flex flex-wrap items-center gap-5 text-[12px] font-medium text-blue-100/90">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck size={14} className="text-blue-300" />
-                France Student Tour (Type C)
+                France Tourist Visa (Type C)
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <FileCheck2 size={14} className="text-blue-300" />
-                Cyprus Student Verification
+                Students · Employees · Business
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Headphones size={14} className="text-blue-300" />
-                15–90 Days Tour Options
+                15–90 Days Stay Options
               </span>
             </div>
           </div>
@@ -74,9 +74,9 @@ export default function Footer({
                 </span>
               </div>
               <p className="mt-3.5 max-w-sm text-[13px] leading-relaxed text-[#C9CBE6]/80">
-                Dedicated France Student Tour Visa (Schengen Short-Stay Type C)
-                application portal exclusively for university and college
-                students in Cyprus.
+                Dedicated France Tourist Visa (Schengen Short-Stay Type C)
+                application portal for Students, Employees, and Self-Employed
+                residents in Cyprus.
               </p>
               <div className="mt-4 flex flex-wrap gap-2 text-[11.5px]">
                 <button
@@ -95,7 +95,7 @@ export default function Footer({
 
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-white">
-                France Student Tour Visa
+                France Tourist Visa
               </p>
               <ul className="mt-3.5 space-y-2.5 text-[13px]">
                 <li>
@@ -113,7 +113,7 @@ export default function Footer({
                     onClick={() => onSelectPage("documents")}
                     className="transition hover:text-[#F5A623]"
                   >
-                    Student Document Checklist
+                    Document Checklist
                   </button>
                 </li>
                 <li>
@@ -131,7 +131,7 @@ export default function Footer({
                     onClick={() => onSelectPage("fees")}
                     className="transition hover:text-[#F5A623]"
                   >
-                    Visa Fees &amp; Tour Durations
+                    Visa Fees &amp; Durations
                   </button>
                 </li>
               </ul>
@@ -148,7 +148,7 @@ export default function Footer({
                     onClick={onOpenApply}
                     className="font-semibold text-[#FF6B85] transition hover:text-white"
                   >
-                    Apply for Student Tour Visa
+                    Apply for France Visa
                   </button>
                 </li>
                 <li>
@@ -166,7 +166,7 @@ export default function Footer({
                     onClick={() => onSelectPage("faqs")}
                     className="transition hover:text-[#F5A623]"
                   >
-                    Student Visa FAQ
+                    Visa FAQ
                   </button>
                 </li>
                 <li className="flex items-center gap-1.5 pt-1 text-[#8F92BD]">
@@ -189,10 +189,10 @@ export default function Footer({
 
           <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-5 pb-8 text-[12px] text-[#8F92BD] sm:flex-row sm:items-center lg:pr-44">
             <p>
-              © {new Date().getFullYear()} Tripgation France Student Tour Visa
-              Portal. All rights reserved.
+              © {new Date().getFullYear()} Tripgation France Tourist Visa Portal.
+              All rights reserved.
             </p>
-            <p>Schengen Short-Stay Type C · Cyprus Student Tourism Only</p>
+            <p>Schengen Short-Stay Type C · Cyprus Residents</p>
           </div>
         </div>
       </footer>

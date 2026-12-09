@@ -28,7 +28,7 @@ import {
 } from "./adminData";
 
 const DOCS_STORAGE_KEY = "tripgation-france-student-tour-docs";
-const PORTAL_STATE_KEY = "tripgation-portal-state-v2";
+const PORTAL_STATE_KEY = "tripgation-portal-state-v3";
 
 const DEFAULT_PRICING_RULES = () =>
   VISA_DURATIONS.map((d) => ({
@@ -36,7 +36,7 @@ const DEFAULT_PRICING_RULES = () =>
     officialFee: SCHENGEN_VISA_FEE_EUR,
   }));
 
-const DEFAULT_OPTIONAL_DOCS = ["leave_approval", "sponsor_letter"];
+const DEFAULT_OPTIONAL_DOCS = ["leave_approval", "sponsor_letter", "sponsor_bank"];
 
 const DEFAULT_DRAFT = () => ({
   step: 1,
@@ -52,15 +52,15 @@ const DEFAULT_DRAFT = () => ({
     phone: "",
     collegeName: "",
     studentId: "",
+    companyName: "",
+    designation: "",
+    businessName: "",
+    businessRegNo: "",
     arrivalDate: "",
+    isSponsored: false,
   },
   uploads: {},
-  attestedGroups: {
-    personal: false,
-    category: false,
-    financial: false,
-    travel: false,
-  },
+  attestedDocs: {},
 });
 
 const readSavedDocs = () => {
@@ -375,8 +375,8 @@ export default function App() {
     const today = new Date().toISOString().slice(0, 10);
     const docsState = {};
     checklistSections.forEach((sec) => {
-      const uploadEntry = uploads[sec.id];
       sec.items.forEach((item) => {
+        const uploadEntry = uploads[item.id] || uploads[sec.id];
         docsState[item.id] = {
           status: "Pending",
           comment: "",
@@ -387,10 +387,16 @@ export default function App() {
       });
     });
 
-    const categoryDetails = {
-      institution: form.collegeName,
-      studentId: form.studentId,
-    };
+    const resolvedCat = appCat || category;
+    const categoryDetails =
+      resolvedCat === "student"
+        ? { institution: form.collegeName, studentId: form.studentId }
+        : resolvedCat === "employee"
+          ? { companyName: form.companyName, designation: form.designation }
+          : {
+              businessName: form.businessName,
+              businessRegNo: form.businessRegNo || "Pending",
+            };
 
     const travelerCount = Math.max(1, Number(appTravelers) || 1);
 
@@ -402,13 +408,13 @@ export default function App() {
       passportNumber: form.passportNumber.trim().toUpperCase(),
       nationality: form.nationality.trim(),
       cyprusAddress: `${form.cyprusAddress.trim()}, ${form.cyprusCity}, Cyprus`,
-      category: "student",
+      category: resolvedCat,
       categoryDetails,
       duration: Number(appDur),
       travelers: travelerCount,
       arrivalDate: form.arrivalDate,
       departureDate: computeDepartureDate(form.arrivalDate, appDur),
-      purpose: "Tourism (Schengen Type C · Student Tour)",
+      purpose: "Tourism (Schengen Type C)",
       officialFee: fees.officialTotal,
       serviceFee: fees.serviceTotal,
       addonFee: fees.addonTotal,
@@ -444,6 +450,14 @@ export default function App() {
       ? Number(activeDurationRule.officialFee)
       : SCHENGEN_VISA_FEE_EUR;
   const minInsuranceEur = Number(portalSettings.minInsuranceEur ?? 30000);
+
+  const handleOpenAdmin = () => {
+    if (!isAdminRoute()) {
+      window.history.pushState({}, "", "/admin");
+    }
+    setViewMode("admin");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleExitAdmin = () => {
     if (isAdminRoute()) {
@@ -503,9 +517,12 @@ export default function App() {
         }}
         onOpenApply={openApplicationPage}
         onOpenSupport={() => setSupportOpen(true)}
+        onOpenAdmin={handleOpenAdmin}
       />
 
       <Hero
+        category={category}
+        onCategoryChange={setCategory}
         duration={duration}
         onDurationChange={setDuration}
         officialFee={currentOfficialFee}

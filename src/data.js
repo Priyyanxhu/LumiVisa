@@ -1,11 +1,24 @@
 export const APPLICANT_CATEGORIES = [
   {
     id: "student",
-    label: "Student (France Tour)",
+    label: "Student",
     shortLabel: "Student",
     badge: "Cyprus College / Uni",
-    description:
-      "University or college students in Cyprus traveling to France for tourism",
+    description: "Enrolled at a university or college in Cyprus",
+  },
+  {
+    id: "employee",
+    label: "Employee",
+    shortLabel: "Employee",
+    badge: "Salaried",
+    description: "Employed full-time or part-time in Cyprus",
+  },
+  {
+    id: "self_employed",
+    label: "Self-Employed",
+    shortLabel: "Self-Employed",
+    badge: "Business Owner",
+    description: "Registered business owner or freelancer in Cyprus",
   },
 ];
 
@@ -157,49 +170,126 @@ export function buildChecklistSections(
     ],
   };
 
-  const categorySection = {
-    id: "category",
-    number: 2,
-    title: "Student-Related Documents",
-    shortTitle: "Student Docs",
-    items: [
-      {
-        id: "admission_letter",
-        title: "Admission Letter from College or Institute",
-        detail:
-          "Official acceptance or enrollment letter from your Cyprus college or university.",
-        tip: "Must be on official institutional letterhead with stamp and signature.",
-      },
-      {
-        id: "student_cert",
-        title: "Current Student Certificate",
-        detail:
-          "Active enrollment confirmation issued for the current academic semester.",
-        tip: "Issued within the last 30 days by your registrar or student affairs office.",
-      },
-      {
-        id: "attendance_cert",
-        title: "Attendance Certificate",
-        detail:
-          "Official attendance record confirming good standing and regular class participation.",
-        tip: "Consulates check attendance to verify genuine student status in Cyprus.",
-      },
-      {
-        id: "leave_approval",
-        title: "College Leave Approval Letter (if available)",
-        detail:
-          "Written permission or academic holiday calendar confirming authorized travel dates.",
-        tip: "If traveling during semester break, attach the official academic calendar.",
-      },
-      {
-        id: "ongoing_studies",
-        title: "Proof of Ongoing Studies",
-        detail:
-          "Valid student ID card, current semester fee receipt, or recent academic transcript.",
-        tip: "Demonstrates strong ties and intent to return to Cyprus to complete your program.",
-      },
-    ],
-  };
+  let categorySection;
+  if (categoryId === "employee") {
+    categorySection = {
+      id: "category",
+      number: 2,
+      title: "Employment Documents",
+      shortTitle: "Employment",
+      items: [
+        {
+          id: "emp_letter",
+          title: "Employment Verification Letter",
+          detail:
+            "Official letter on company letterhead stating role, start date, and monthly gross salary.",
+          tip: "Signed and stamped by HR or company director within the last 30 days.",
+        },
+        {
+          id: "payslips",
+          title: "Last 3 Months' Payslips",
+          detail:
+            "Itemized salary slips matching deposits shown on your Cyprus bank statements.",
+          tip: "Ensure your name and employer details are clearly visible.",
+        },
+        {
+          id: "leave_noc",
+          title: "Approved Leave NOC Letter",
+          detail:
+            "No-Objection Certificate confirming approved annual leave dates for your France trip.",
+          tip: "Must explicitly state your expected return-to-work date in Cyprus.",
+        },
+        {
+          id: "social_insurance",
+          title: "Cyprus Social Insurance Statement",
+          detail:
+            "Recent contribution history confirming active legal employment in Cyprus.",
+          tip: "Downloadable from the Cyprus Social Insurance Services portal.",
+        },
+      ],
+    };
+  } else if (categoryId === "self_employed") {
+    categorySection = {
+      id: "category",
+      number: 2,
+      title: "Business & Self-Employed Documents",
+      shortTitle: "Business Docs",
+      items: [
+        {
+          id: "biz_reg",
+          title: "Business Registration Certificate",
+          detail:
+            "Certificate of Incorporation / Registrar of Companies extract in Cyprus.",
+          tip: "Include shareholder/director certificate if applicable.",
+        },
+        {
+          id: "tax_returns",
+          title: "Latest Tax Returns & Assessment",
+          detail:
+            "Most recent personal or corporate income tax return filed in Cyprus.",
+          tip: "Include VAT registration certificate if your business is VAT-registered.",
+        },
+        {
+          id: "biz_bank",
+          title: "Company Bank Statements (3 Months)",
+          detail:
+            "Stamped corporate account statements showing active business transactions.",
+          tip: "Separate from personal savings if you are drawing dividends or salary.",
+        },
+        {
+          id: "trade_license",
+          title: "Trade License or Professional Certificate",
+          detail:
+            "Active operating permit, municipal license, or freelance registration.",
+          tip: "Shows ongoing commercial activity and ties to Cyprus.",
+        },
+      ],
+    };
+  } else {
+    categorySection = {
+      id: "category",
+      number: 2,
+      title: "Student-Related Documents",
+      shortTitle: "Student Docs",
+      items: [
+        {
+          id: "admission_letter",
+          title: "Admission Letter from College",
+          detail:
+            "Official acceptance or admission letter from your Cyprus college or university.",
+          tip: "Must be on official institutional letterhead with stamp and signature.",
+        },
+        {
+          id: "student_cert",
+          title: "Current Student Certificate",
+          detail:
+            "Active enrollment confirmation issued for the current academic semester.",
+          tip: "Issued within the last 30 days by your registrar or student affairs office.",
+        },
+        {
+          id: "attendance_cert",
+          title: "Attendance Certificate",
+          detail:
+            "Official attendance record confirming good standing and regular class participation.",
+          tip: "Consulates check attendance to verify genuine student status in Cyprus.",
+        },
+        {
+          id: "leave_approval",
+          title: "College Leave Approval Letter (if available)",
+          detail:
+            "Written permission or academic holiday calendar confirming authorized travel dates.",
+          tip: "If traveling during semester break, attach the official academic calendar.",
+        },
+        {
+          id: "ongoing_studies",
+          title: "Proof of Ongoing Studies",
+          detail:
+            "Valid student ID card, current semester fee receipt, or recent academic transcript.",
+          tip: "Demonstrates strong ties and intent to return to Cyprus to complete your program.",
+        },
+      ],
+    };
+  }
 
   const financialDocs = {
     id: "financial",
@@ -209,10 +299,17 @@ export function buildChecklistSections(
     items: [
       {
         id: "bank_statements",
-        title: "Last 3 Months' Bank Statements",
+        title: "Last 3 Months' Bank Statement",
         detail:
           "Official Cyprus bank statements showing regular transactions and sufficient funds.",
         tip: "Avoid sudden unexplained large cash deposits right before applying.",
+      },
+      {
+        id: "bank_statement_cert",
+        title: "Bank Statement Certificate",
+        detail:
+          "Official bank-stamped statement verification certificate confirming account ownership and activity.",
+        tip: "Obtain directly from your Cyprus bank branch or verified e-banking stamp service.",
       },
       {
         id: "bank_balance",
@@ -225,8 +322,8 @@ export function buildChecklistSections(
         id: "sponsor_letter",
         title: "Sponsor Letter (if sponsored)",
         detail:
-          "Signed affidavit of financial support from parent, guardian, or spouse.",
-        tip: "Required for students or dependents whose trip is funded by a sponsor.",
+          "Signed affidavit of financial support from parent, guardian, spouse, or sponsor.",
+        tip: "Required if any part of your France trip is funded by a sponsor.",
       },
       {
         id: "sponsor_bank",
@@ -260,7 +357,7 @@ export function buildChecklistSections(
       },
       {
         id: "travel_itinerary",
-        title: `${duration} Days' Travel Itinerary`,
+        title: `${duration} Days' Travel Itinerary (15 or 30+ Days Plan)`,
         detail: `Day-by-day sightseeing, city transfers, and stay plan tailored for your ${duration}-day France trip.`,
         tip: "Should match your hotel bookings and flight dates exactly.",
       },
@@ -310,56 +407,56 @@ export function buildChecklistSections(
 
 export const PROCESS_STEPS = [
   {
-    title: "Select France Tour Duration & Student Details",
+    title: "Select Stay Duration & Applicant Profile",
     days: "Step 1 · 5 mins",
-    desc: "Choose your France tourist stay option (15, 30, 60, or 90 days) as an enrolled student in Cyprus to generate your exact fee breakdown and student document checklist.",
-    points: ["Instant EUR fee calculation", "Tailored Cyprus student checklist"],
+    desc: "Choose your France tourist stay option (15, 30, 60, or 90 days) and applicant profile (Student, Employee, or Self-Employed) in Cyprus to generate your exact fee breakdown and document checklist.",
+    points: ["Instant EUR fee calculation", "Tailored Cyprus residency checklist"],
   },
   {
     title: "Complete Online Application & Document Audit",
     days: "Step 2 · Day 1–2",
-    desc: "Fill out your student details, Cyprus college/university information, residential address, and upload your supporting documents for a pre-submission check.",
-    points: ["France-Visas form alignment", "Student & sponsor verification"],
+    desc: "Fill out your applicant details, Cyprus residential address, and upload your Student, Financial, and Travel documents for a pre-submission check.",
+    points: ["France-Visas form alignment", "Financial & sponsor verification"],
   },
   {
     title: "Travel Itinerary & €30,000 Insurance Packaging",
     days: "Step 3 · Day 3",
-    desc: "Ensure your flight reservation, hotel bookings in France, day-by-day tour itinerary, and Schengen-compliant €30,000 medical insurance match seamlessly.",
+    desc: "Ensure your flight reservation, hotel bookings in France, day-by-day itinerary, and Schengen-compliant €30,000 medical insurance match seamlessly.",
     points: ["Confirmed reservation formatting", "Zero-gap date alignment"],
   },
   {
     title: "Biometrics Appointment in Cyprus",
     days: "Step 4 · Day 4–7",
-    desc: "Submit your physical dossier and biometric fingerprints at the visa application center in Nicosia with your organized student tour folder.",
+    desc: "Submit your physical dossier and biometric fingerprints at the visa application center in Nicosia with your organized folder.",
     points: ["Appointment slot guidance", "Checklist-verified file order"],
   },
   {
     title: "Consulate Review & Passport Collection",
     days: "Step 5 · ~15 Working Days",
-    desc: "Track your France Student Tour (Schengen Type C) visa decision in real time and collect your passport stamped for travel to France.",
+    desc: "Track your France Schengen Type C tourist visa decision in real time and collect your passport stamped for travel to France.",
     points: ["~15 working days standard processing", "Live reference tracking"],
   },
 ];
 
 export const FAQS = [
   {
-    q: "Who can apply for a France Student Tour Visa from Cyprus through this portal?",
-    a: "Enrolled university and college students legally residing in Cyprus (holding a valid Student Residence Permit / ARC) who need a Schengen Short-Stay Type C tourist visa exclusively for touring and sightseeing in France.",
+    q: "Who can apply for a France Tourist Visa from Cyprus through this portal?",
+    a: "International students, salaried employees, and self-employed business owners legally residing in Cyprus (holding a valid ARC, Student Residence Permit, Pink Slip, or Yellow Slip) who need a Schengen Short-Stay Type C visa for tourism in France.",
   },
   {
-    q: "What is the official Schengen visa fee and what tour durations are available?",
-    a: "The standard official Schengen Short-Stay (Type C) tourist visa fee is €90 per student applicant. You can apply for 15, 30, 60, or 90 days depending on your tour itinerary and semester break dates.",
+    q: "What is the official Schengen visa fee and what stay durations are available?",
+    a: "The standard official Schengen Short-Stay (Type C) tourist visa fee is €90 per adult applicant. You can apply for 15, 30, 60, or 90 days depending on your itinerary and travel history, up to a maximum of 90 days within any 180-day period.",
   },
   {
-    q: "How long does France Student Tour Visa processing take?",
+    q: "How long does France Tourist Visa processing take?",
     a: "Standard processing takes approximately 15 working days from the date of your biometrics submission. We recommend applying 4 to 6 weeks before your intended departure date from Cyprus.",
   },
   {
-    q: "What student documents in Cyprus do I need to provide for a France tour?",
-    a: "In addition to your passport, Cyprus address proof, bank/sponsor statements, and hotel/flight bookings, students must include their College/University Admission Letter, Current Student Certificate, Attendance Certificate, College Leave Approval Letter (if available), and Proof of Ongoing Studies.",
+    q: "What documents do students, employees, and self-employed applicants need?",
+    a: "All applicants provide Personal, Financial (last 3 months' bank statement, bank statement certificate, bank balance certificate, and sponsor documents if sponsored), and Travel documents (hotel booking in France, round-trip flight reservation, 15/30-day itinerary, and €30,000 Schengen travel insurance). Students also provide Admission Letter, Current Student Certificate, Attendance Certificate, College Leave Approval Letter (if available), and Proof of Ongoing Studies.",
   },
   {
-    q: "Is €30,000 Schengen travel insurance mandatory for student tourists?",
-    a: "Yes. Every student applying for a Schengen Type C France tour visa must hold travel medical insurance with a minimum coverage of €30,000 covering emergency medical care, hospitalization, and repatriation across the entire Schengen Area for the full duration of the trip.",
+    q: "Is €30,000 Schengen travel insurance mandatory?",
+    a: "Yes. Every Schengen Type C tourist visa applicant must hold travel medical insurance with a minimum coverage of €30,000 covering emergency medical care, hospitalization, and repatriation across the entire Schengen Area for the full duration of the trip.",
   },
 ];

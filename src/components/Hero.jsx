@@ -1,17 +1,23 @@
 import {
   CalendarDays,
-  CheckCircle2,
   ChevronRight,
   Clock3,
   Euro,
-  GraduationCap,
+  Globe2,
   Plane,
   ShieldPlus,
   Ticket,
 } from "lucide-react";
-import { SCHENGEN_VISA_FEE_EUR, VISA_DURATIONS, formatEUR } from "../data";
+import {
+  APPLICANT_CATEGORIES,
+  SCHENGEN_VISA_FEE_EUR,
+  VISA_DURATIONS,
+  formatEUR,
+} from "../data";
 
 export default function Hero({
+  category = "student",
+  onCategoryChange,
   duration = 15,
   onDurationChange,
   officialFee = SCHENGEN_VISA_FEE_EUR,
@@ -22,12 +28,12 @@ export default function Hero({
     {
       icon: Ticket,
       label: "VISA TYPE",
-      value: "Student Tour (Type C)",
+      value: "Tourist (Type C)",
     },
     {
-      icon: GraduationCap,
+      icon: Globe2,
       label: "FOR",
-      value: "Cyprus Students",
+      value: "Students · Employees · Business",
     },
     {
       icon: CalendarDays,
@@ -88,7 +94,7 @@ export default function Hero({
           <ChevronRight size={12} className="text-blue-200/60" />
           <span>France</span>
           <ChevronRight size={12} className="text-blue-200/60" />
-          <span className="font-semibold text-white">Student Tour Visa</span>
+          <span className="font-semibold text-white">Tourist Visa</span>
         </nav>
 
         {/* Main Hero Row */}
@@ -104,17 +110,16 @@ export default function Hero({
 
             <div className="min-w-0">
               <h1 className="font-display text-[30px] font-extrabold leading-tight tracking-tight text-white sm:text-[40px]">
-                France Student Tour Visa
+                France Tourist Visa
               </h1>
               <p className="mt-1 text-[14px] font-semibold text-blue-100 sm:text-[15.5px]">
                 Complete Schengen Short-Stay (Type C) Tourist Guide &amp;
-                Document Checklist for Cyprus Students
+                Document Checklist from Cyprus
               </p>
               <p className="mt-1.5 max-w-[620px] text-[13px] leading-relaxed text-blue-100/85">
-                Plan your France student tour with confidence. Get the latest
-                Schengen tourist visa requirements, Cyprus student document
-                checklist, 15–90 day tour options, and guided support from
-                Tripgation.
+                Plan your France journey with confidence. Dedicated visa support
+                for Cyprus Students, Employees, and Self-Employed applicants with
+                15–90 day tour options and complete document verification.
               </p>
             </div>
           </div>
@@ -160,15 +165,28 @@ export default function Hero({
           </div>
         </div>
 
-        {/* Bottom Visa-Type & Stay Strip (Strictly Student France Tour Only) */}
+        {/* Bottom Profile & Stay Strip */}
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/15 pt-3.5">
           <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.1em] text-blue-200/90">
-            VISA TYPE:
+            APPLICANT PROFILE:
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF2045] px-3.5 py-1 text-[11.5px] font-semibold text-white shadow-sm">
-            <CheckCircle2 size={12} />
-            Student France Tour (Type C)
-          </span>
+          {APPLICANT_CATEGORIES.map((item) => {
+            const active = category === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onCategoryChange?.(item.id)}
+                className={`rounded-full px-3.5 py-1 text-[11.5px] font-semibold transition ${
+                  active
+                    ? "bg-[#FF2045] text-white shadow-sm"
+                    : "border border-white/25 bg-white/10 text-white/90 hover:bg-white/20"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
           <span className="mx-1 hidden h-4 w-px bg-white/20 sm:inline-block" />
           <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-blue-200/85">
             TOUR DURATION:
@@ -190,9 +208,6 @@ export default function Hero({
               </button>
             );
           })}
-          <span className="ml-auto hidden text-[11px] font-medium text-blue-100/80 sm:inline">
-            Students Tourism &amp; Sightseeing Only · Schengen Type C
-          </span>
         </div>
       </div>
     </section>

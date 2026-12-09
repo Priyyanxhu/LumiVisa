@@ -20,15 +20,15 @@ import { formatEUR } from "../data";
 
 const WHO_FOR = [
   "University & college students enrolled in Cyprus planning a France tour",
-  "International students holding a valid Cyprus Student Residence Permit / ARC",
-  "Students traveling during semester breaks, winter/summer holidays, or approved leave",
-  "Student travelers visiting Paris, Nice, Lyon & French regions for sightseeing",
-  "Tourists traveling strictly for leisure and tourism (Schengen Type C)",
+  "Salaried employees working full-time or part-time in Cyprus",
+  "Self-employed professionals & registered business owners in Cyprus",
+  "Holders of valid Cyprus Residence Permit (ARC, Student Permit, Pink/Yellow Slip)",
+  "Tourists traveling strictly for leisure, holiday, and sightseeing (Schengen Type C)",
 ];
 
 const WHY_TRIPGATION = [
-  "100% dedicated to France Student Tour (Schengen Type C) visas",
-  "Student-specific document verification tailored to Cyprus university rules",
+  "Tailored checklists for Students, Employees & Self-Employed in Cyprus",
+  "Complete verification for Student, Financial & Travel document dossiers",
   "Dynamic 15 / 30 / 60 / 90-day tour itinerary & €30,000 insurance guidance",
   "Transparent EUR fee breakdown with zero hidden agency charges",
   "Pre-submission audit to prevent VFS Nicosia delays or rejections",
@@ -45,7 +45,7 @@ export default function OverviewSection({
   minInsuranceEur = 30000,
 }) {
   const featureTiles = [
-    { icon: ShieldCheck, label: "Student Tour Guidance" },
+    { icon: ShieldCheck, label: "All Cyprus Profiles" },
     { icon: FileText, label: "Complete Document Support" },
     { icon: Plane, label: "15–90 Days Tour Options" },
     { icon: Headphones, label: `Cyprus Desk · ${processingEstimate}` },
@@ -55,7 +55,7 @@ export default function OverviewSection({
     {
       id: "documents",
       title: "Document Checklist",
-      desc: "View required student & tour docs",
+      desc: "Student, Employee & Business docs",
       icon: ClipboardList,
     },
     {
@@ -73,13 +73,13 @@ export default function OverviewSection({
     {
       id: "application",
       title: "Apply Online",
-      desc: "Student tour form & checkout",
+      desc: "Online form, uploads & checkout",
       icon: FileText,
     },
     {
       id: "faqs",
       title: "FAQ",
-      desc: "Common student questions",
+      desc: "Common applicant questions",
       icon: HelpCircle,
     },
     {
@@ -93,9 +93,9 @@ export default function OverviewSection({
   return (
     <section id="overview" className="space-y-[22px]">
       <SectionHeader
-        eyebrow="France Student Tour Visa"
+        eyebrow="France Tourist Visa"
         title="Overview"
-        subtitle="Discover the key information about the France Student Tour Visa (Schengen Short-Stay Type C) for university and college students in Cyprus — eligibility, tour stay options, student document checklist, and guided filing."
+        subtitle="Discover the key information about the France Tourist Visa (Schengen Short-Stay Type C) for Students, Employees, and Self-Employed residents in Cyprus — eligibility, tour stay options, document checklist, and guided filing."
       />
 
       {/* About France Card matching Tripgation 300px Discover France + 4 Feature Tiles */}
@@ -112,7 +112,7 @@ export default function OverviewSection({
             <div className="relative z-10 mt-auto">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-semibold">
                 <ShieldCheck size={12} />
-                Student Tour · Type C
+                Schengen Tourist · Type C
               </span>
             </div>
             <svg
@@ -136,11 +136,11 @@ export default function OverviewSection({
                 </h3>
               </div>
               <p className="mt-3.5 text-[13.5px] leading-relaxed text-[#5C6488]">
-                France is one of Europe&apos;s top tourist destinations for
-                students. Tripgation supports students enrolled in Cyprus
-                colleges and universities with end-to-end Schengen Short-Stay
-                (Type C) tourist visa preparation — ensuring your enrollment
-                letters, sponsor/bank statements, France hotel bookings, and{" "}
+                France is one of Europe&apos;s top tourist destinations.
+                Tripgation supports Students, Employees, and Self-Employed
+                applicants in Cyprus with end-to-end Schengen Short-Stay (Type
+                C) tourist visa preparation — ensuring your bank statements,
+                bank certificates, France hotel bookings, and{" "}
                 {formatEUR(minInsuranceEur)} medical cover meet French Consulate
                 standards.
               </p>
@@ -177,8 +177,8 @@ export default function OverviewSection({
             </h3>
           </div>
           <p className="mt-3 text-[13px] text-[#5C6488]">
-            The France Student Tour Visa is exclusively for Cyprus students who
-            wish to:
+            The France Tourist Visa is tailored for Cyprus residents who wish
+            to:
           </p>
           <ul className="mt-3 space-y-2.5">
             {WHO_FOR.map((item) => (
@@ -233,7 +233,7 @@ export default function OverviewSection({
               Related Information
             </h3>
             <p className="text-[12.5px] text-[#5C6488]">
-              Explore more about the France Student Tour Visa.
+              Explore more about the France Tourist Visa.
             </p>
           </div>
         </div>
@@ -276,11 +276,11 @@ export default function OverviewSection({
           </span>
           <div>
             <h3 className="font-display text-[16px] font-extrabold text-[#14206B]">
-              Need Help with Your France Student Tour Visa?
+              Need Help with Your France Tourist Visa?
             </h3>
             <p className="mt-1 text-[12.5px] text-[#5C6488]">
-              Start your guided Cyprus-to-France student tour application or
-              check your document readiness in minutes.
+              Start your guided Cyprus-to-France application for Students,
+              Employees, or Self-Employed applicants in minutes.
             </p>
           </div>
         </div>

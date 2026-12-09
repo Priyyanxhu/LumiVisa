@@ -34,9 +34,9 @@ export default function VisaFeesSection({
   return (
     <section id="fees" className="space-y-5">
       <SectionHeader
-        eyebrow="Visa Fees & Tour Options"
-        title="France Student Tour Visa Stay Durations & Fees"
-        subtitle={`Official Schengen Short-Stay (Type C) tourist visa fee is ${formatEUR(activeTierFee.officialFeePerPerson)} per student applicant. Choose your intended France tour duration below.`}
+        eyebrow="Visa Fees & Stay Options"
+        title="France Tourist Visa Stay Durations & Fees"
+        subtitle={`Official Schengen Short-Stay (Type C) tourist visa fee is ${formatEUR(activeTierFee.officialFeePerPerson)} per applicant. Choose your intended stay duration below.`}
       />
 
       {studentDiscountEnabled && category === "student" && studentDiscountEur > 0 && (

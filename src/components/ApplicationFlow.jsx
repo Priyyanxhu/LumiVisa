@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import {
+  APPLICANT_CATEGORIES,
   VISA_DURATIONS,
   buildChecklistSections,
   computeFees,
@@ -87,16 +88,16 @@ export default function ApplicationFlow({
     phone: "",
     collegeName: "",
     studentId: "",
+    companyName: "",
+    designation: "",
+    businessName: "",
+    businessRegNo: "",
     arrivalDate: "",
+    isSponsored: false,
   });
 
   const [localUploads, setLocalUploads] = useState({});
-  const [localAttestedGroups, setLocalAttestedGroups] = useState({
-    personal: false,
-    category: false,
-    financial: false,
-    travel: false,
-  });
+  const [localAttestedDocs, setLocalAttestedDocs] = useState({});
 
   const [cardDetails, setCardDetails] = useState({
     holder: "",
@@ -144,15 +145,17 @@ export default function ApplicationFlow({
         }))
       : setLocalUploads(updater);
 
-  const attestedGroups = draft ? draft.attestedGroups : localAttestedGroups;
-  const setAttestedGroups = (updater) =>
+  const attestedDocs = draft?.attestedDocs ?? localAttestedDocs;
+  const setAttestedDocs = (updater) =>
     setDraft
       ? setDraft((p) => ({
           ...p,
-          attestedGroups:
-            typeof updater === "function" ? updater(p.attestedGroups) : updater,
+          attestedDocs:
+            typeof updater === "function"
+              ? updater(p.attestedDocs || {})
+              : updater,
         }))
-      : setLocalAttestedGroups(updater);
+      : setLocalAttestedDocs(updater);
 
   const activePricing =
     Array.isArray(pricingRules) && pricingRules.length
@@ -201,16 +204,17 @@ export default function ApplicationFlow({
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleFileChange = (groupId, fileList) => {
+  const handleFileChange = (docId, fileList) => {
     const file = fileList?.[0];
     if (!file) return;
+    setError("");
     const baseEntry = {
       name: file.name,
       sizeKb: Math.max(1, Math.round(file.size / 1024)),
       dataUrl: null,
     };
-    setUploads((prev) => ({ ...prev, [groupId]: baseEntry }));
-    setAttestedGroups((prev) => ({ ...prev, [groupId]: true }));
+    setUploads((prev) => ({ ...prev, [docId]: baseEntry }));
+    setAttestedDocs((prev) => ({ ...prev, [docId]: true }));
 
     if (file.size <= 512 * 1024 && typeof FileReader !== "undefined") {
       const reader = new FileReader();
@@ -218,7 +222,7 @@ export default function ApplicationFlow({
         if (typeof reader.result === "string") {
           setUploads((prev) => ({
             ...prev,
-            [groupId]: { ...baseEntry, dataUrl: reader.result },
+            [docId]: { ...baseEntry, dataUrl: reader.result },
           }));
         }
       };
@@ -226,10 +230,26 @@ export default function ApplicationFlow({
     }
   };
 
-  const toggleAttest = (groupId) => {
+  const toggleDocAttest = (docId) => {
     setError("");
-    setAttestedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
+    setAttestedDocs((prev) => ({ ...prev, [docId]: !prev[docId] }));
   };
+
+  const toggleSectionAll = (section) => {
+    setError("");
+    const allReady = section.items.every(
+      (item) => attestedDocs[item.id] || uploads[item.id]
+    );
+    setAttestedDocs((prev) => {
+      const next = { ...prev };
+      section.items.forEach((item) => {
+        next[item.id] = !allReady;
+      });
+      return next;
+    });
+  };
+
+  const isSponsored = Boolean(form.isSponsored);
 
   const handleNextFromStep1 = (event) => {
     event.preventDefault();
@@ -245,8 +265,22 @@ export default function ApplicationFlow({
       setError("Please complete all required applicant and Cyprus address fields.");
       return;
     }
-    if (!form.collegeName.trim() || !form.studentId.trim()) {
+    if (
+      category === "student" &&
+      (!form.collegeName?.trim() || !form.studentId?.trim())
+    ) {
       setError("Please enter your Cyprus College / University Name and Student ID.");
+      return;
+    }
+    if (
+      category === "employee" &&
+      (!form.companyName?.trim() || !form.designation?.trim())
+    ) {
+      setError("Please enter your Company Name and Job Designation in Cyprus.");
+      return;
+    }
+    if (category === "self_employed" && !form.businessName?.trim()) {
+      setError("Please enter your Registered Business Name in Cyprus.");
       return;
     }
     setError("");
@@ -254,15 +288,25 @@ export default function ApplicationFlow({
   };
 
   const handleNextFromStep2 = () => {
-    const allConfirmed = checklistSections.every(
-      (sec) =>
-        sec.items.every((i) => i.optional) ||
-        attestedGroups[sec.id] ||
-        uploads[sec.id]
-    );
-    if (!allConfirmed) {
+    const missing = [];
+    checklistSections.forEach((sec) => {
+      sec.items.forEach((item) => {
+        const sponsorRequired =
+          isSponsored &&
+          (item.id === "sponsor_letter" || item.id === "sponsor_bank");
+        const isRequired = !item.optional || sponsorRequired;
+        if (isRequired && !attestedDocs[item.id] && !uploads[item.id]) {
+          missing.push(item.title);
+        }
+      });
+    });
+
+    if (missing.length > 0) {
+      const preview = missing.slice(0, 3).join(", ");
+      const suffix =
+        missing.length > 3 ? ` (+${missing.length - 3} more)` : "";
       setError(
-        "Please upload a file or confirm self-attestation for all mandatory document categories."
+        `Please upload or confirm all required documents before continuing: ${preview}${suffix}.`
       );
       return;
     }
@@ -329,8 +373,8 @@ export default function ApplicationFlow({
     <section id="application" className="space-y-5">
       <SectionHeader
         eyebrow="Apply Online"
-        title="France Student Tour Visa Application Form"
-        subtitle="Complete your Schengen Short-Stay (Type C) student tour application from Cyprus, upload or confirm your documents, and submit payment."
+        title="France Tourist Visa Application Form"
+        subtitle="Complete your Schengen Short-Stay (Type C) application from Cyprus (Student, Employee, or Self-Employed), upload or confirm each required document, and submit payment."
       />
 
       <div className="mt-5 overflow-hidden rounded-2xl border border-[#E2E7F4] bg-white shadow-[0_1px_2px_rgba(20,32,107,0.04),0_8px_26px_rgba(20,32,107,0.06)]">
@@ -585,44 +629,143 @@ export default function ApplicationFlow({
                   <div className="rounded-xl border border-[#DAE4FB] bg-[#EEF3FD]/70 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#14206B]">
-                        Student France Tour Eligibility (Cyprus)
+                        Applicant Category &amp; Cyprus Status *
                       </p>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#FF2045] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
-                        <Lock size={10} />
-                        Students Only · France Tour
+                      <span className="rounded-full bg-[#14206B] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
+                        Students · Employees · Self-Employed
                       </span>
                     </div>
 
-                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                      <label className="block">
-                        <span className="mb-1 block text-[11.5px] font-semibold text-[#14206B]">
-                          College / University Name in Cyprus *
-                        </span>
-                        <input
-                          type="text"
-                          value={form.collegeName}
-                          onChange={(e) =>
-                            updateField("collegeName", e.target.value)
-                          }
-                          placeholder="e.g. University of Nicosia"
-                          className="w-full rounded-xl border border-[#E2E7F4] bg-white px-3 py-2 text-[12.5px] text-[#14206B] focus:border-[#1F52D9] focus:outline-none"
-                        />
-                      </label>
-                      <label className="block">
-                        <span className="mb-1 block text-[11.5px] font-semibold text-[#14206B]">
-                          Student ID Number *
-                        </span>
-                        <input
-                          type="text"
-                          value={form.studentId}
-                          onChange={(e) =>
-                            updateField("studentId", e.target.value)
-                          }
-                          placeholder="e.g. U24N1092"
-                          className="w-full rounded-xl border border-[#E2E7F4] bg-white px-3 py-2 text-[12.5px] text-[#14206B] focus:border-[#1F52D9] focus:outline-none"
-                        />
-                      </label>
+                    <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
+                      {APPLICANT_CATEGORIES.map((item) => {
+                        const active = category === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              setError("");
+                              setCategory(item.id);
+                            }}
+                            className={`rounded-xl border px-3 py-2.5 text-left transition ${
+                              active
+                                ? "border-[#FF2045] bg-[#FF2045] text-white shadow-sm"
+                                : "border-[#E2E7F4] bg-white text-[#14206B] hover:border-[#1F52D9]"
+                            }`}
+                          >
+                            <p className="text-[12.5px] font-bold">
+                              {item.label}
+                            </p>
+                            <p
+                              className={`text-[10.5px] ${
+                                active ? "text-white/90" : "text-[#5C6488]"
+                              }`}
+                            >
+                              {item.badge}
+                            </p>
+                          </button>
+                        );
+                      })}
                     </div>
+
+                    {category === "student" && (
+                      <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
+                        <label className="block">
+                          <span className="mb-1 block text-[11.5px] font-semibold text-[#14206B]">
+                            College / University Name in Cyprus *
+                          </span>
+                          <input
+                            type="text"
+                            value={form.collegeName || ""}
+                            onChange={(e) =>
+                              updateField("collegeName", e.target.value)
+                            }
+                            placeholder="e.g. University of Nicosia"
+                            className="w-full rounded-xl border border-[#E2E7F4] bg-white px-3 py-2 text-[12.5px] text-[#14206B] focus:border-[#1F52D9] focus:outline-none"
+                          />
+                        </label>
+                        <label className="block">
+                          <span className="mb-1 block text-[11.5px] font-semibold text-[#14206B]">
+                            Student ID Number *
+                          </span>
+                          <input
+                            type="text"
+                            value={form.studentId || ""}
+                            onChange={(e) =>
+                              updateField("studentId", e.target.value)
+                            }
+                            placeholder="e.g. U24N1092"
+                            className="w-full rounded-xl border border-[#E2E7F4] bg-white px-3 py-2 text-[12.5px] text-[#14206B] focus:border-[#1F52D9] focus:outline-none"
+                          />
+                        </label>
+                      </div>
+                    )}
+
+                    {category === "employee" && (
+                      <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
+                        <label className="block">
+                          <span className="mb-1 block text-[11.5px] font-semibold text-[#14206B]">
+                            Company / Employer Name in Cyprus *
+                          </span>
+                          <input
+                            type="text"
+                            value={form.companyName || ""}
+                            onChange={(e) =>
+                              updateField("companyName", e.target.value)
+                            }
+                            placeholder="e.g. Limassol FinTech Systems Ltd"
+                            className="w-full rounded-xl border border-[#E2E7F4] bg-white px-3 py-2 text-[12.5px] text-[#14206B] focus:border-[#1F52D9] focus:outline-none"
+                          />
+                        </label>
+                        <label className="block">
+                          <span className="mb-1 block text-[11.5px] font-semibold text-[#14206B]">
+                            Job Title / Designation *
+                          </span>
+                          <input
+                            type="text"
+                            value={form.designation || ""}
+                            onChange={(e) =>
+                              updateField("designation", e.target.value)
+                            }
+                            placeholder="e.g. Senior Product Analyst"
+                            className="w-full rounded-xl border border-[#E2E7F4] bg-white px-3 py-2 text-[12.5px] text-[#14206B] focus:border-[#1F52D9] focus:outline-none"
+                          />
+                        </label>
+                      </div>
+                    )}
+
+                    {category === "self_employed" && (
+                      <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
+                        <label className="block">
+                          <span className="mb-1 block text-[11.5px] font-semibold text-[#14206B]">
+                            Registered Business Name in Cyprus *
+                          </span>
+                          <input
+                            type="text"
+                            value={form.businessName || ""}
+                            onChange={(e) =>
+                              updateField("businessName", e.target.value)
+                            }
+                            placeholder="e.g. Mediterranean Design Studio CY"
+                            className="w-full rounded-xl border border-[#E2E7F4] bg-white px-3 py-2 text-[12.5px] text-[#14206B] focus:border-[#1F52D9] focus:outline-none"
+                          />
+                        </label>
+                        <label className="block">
+                          <span className="mb-1 block text-[11.5px] font-semibold text-[#14206B]">
+                            Business Registration No. (Optional)
+                          </span>
+                          <input
+                            type="text"
+                            value={form.businessRegNo || ""}
+                            onChange={(e) =>
+                              updateField("businessRegNo", e.target.value)
+                            }
+                            placeholder="e.g. HE 419280"
+                            className="w-full rounded-xl border border-[#E2E7F4] bg-white px-3 py-2 text-[12.5px] text-[#14206B] focus:border-[#1F52D9] focus:outline-none"
+                          />
+                        </label>
+                      </div>
+                    )}
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-3">
@@ -631,7 +774,7 @@ export default function ApplicationFlow({
                         Visa Type &amp; Purpose
                       </span>
                       <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-[12.5px] font-bold text-[#16A34A]">
-                        <span>Student Tour (Type C)</span>
+                        <span>Tourism (Type C)</span>
                         <Lock size={13} />
                       </div>
                     </div>
@@ -682,94 +825,174 @@ export default function ApplicationFlow({
 
               {step === 2 && (
                 <div className="space-y-4">
-                  <p className="text-[12.5px] text-[#5B667A]">
-                    Upload PDF/JPG scans or confirm self-attestation for each of
-                    the 4 required France Tourist Visa document groups.
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DAE4FB] bg-[#EEF3FD]/70 px-4 py-3">
+                    <div>
+                      <p className="text-[12.5px] font-bold text-[#14206B]">
+                        Required Document Checklist for {categoryConfig.label} ({duration} Days)
+                      </p>
+                      <p className="text-[11.5px] text-[#5C6488]">
+                        Upload a PDF/JPG scan or confirm readiness for every required document below.
+                      </p>
+                    </div>
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#DAE4FB] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-[#14206B]">
+                      <input
+                        type="checkbox"
+                        checked={isSponsored}
+                        onChange={(e) =>
+                          updateField("isSponsored", e.target.checked)
+                        }
+                        className="h-3.5 w-3.5 rounded accent-[#FF2045]"
+                      />
+                      Trip is Sponsored (Require Sponsor Docs)
+                    </label>
+                  </div>
 
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-4">
                     {checklistSections.map((sec) => {
-                      const uploaded = uploads[sec.id];
-                      const confirmed = attestedGroups[sec.id];
+                      const readyCount = sec.items.filter(
+                        (item) => attestedDocs[item.id] || uploads[item.id]
+                      ).length;
+                      const allSecReady = readyCount === sec.items.length;
+
                       return (
                         <div
                           key={sec.id}
-                          className={`rounded-xl border p-4 transition ${
-                            confirmed || uploaded
-                              ? "border-emerald-200 bg-emerald-50/40"
-                              : "border-[#E3E8F2] bg-[#F8FAFC]"
-                          }`}
+                          className="overflow-hidden rounded-xl border border-[#E3E8F2] bg-white"
                         >
-                          <div className="flex items-start justify-between gap-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E3E8F2] bg-[#F1F5FD] px-4 py-3">
                             <div>
-                              <p className="text-[13px] font-bold text-[#0F2454]">
+                              <p className="text-[13.5px] font-extrabold text-[#0F2454]">
                                 {sec.number}. {sec.title}
                               </p>
-                              <p className="mt-0.5 text-[11px] text-[#5B667A]">
-                                {sec.items.filter((i) => !i.optional).length} mandatory
-                                {sec.items.some((i) => i.optional)
-                                  ? ` · ${sec.items.filter((i) => i.optional).length} optional`
-                                  : ""}
+                              <p className="text-[11px] text-[#5B667A]">
+                                {readyCount} of {sec.items.length} documents confirmed / uploaded
                               </p>
                             </div>
-                            <span
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                                confirmed || uploaded
-                                  ? "bg-emerald-100 text-[#189C56]"
-                                  : "bg-slate-200 text-[#5B667A]"
+                            <button
+                              type="button"
+                              onClick={() => toggleSectionAll(sec)}
+                              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-bold transition ${
+                                allSecReady
+                                  ? "border-emerald-200 bg-emerald-50 text-[#189C56]"
+                                  : "border-[#DAE4FB] bg-white text-[#1745C8] hover:bg-[#EEF3FD]"
                               }`}
                             >
-                              {uploaded
-                                ? "Uploaded"
-                                : confirmed
-                                  ? "Confirmed"
-                                  : "Pending"}
-                            </span>
+                              <Check size={12} />
+                              {allSecReady
+                                ? "All Confirmed"
+                                : "Confirm All Ready"}
+                            </button>
                           </div>
 
-                          <label className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2.5 text-[11.5px] font-medium text-[#5B667A] transition hover:border-[#1745C8] hover:text-[#1745C8]">
-                            {uploaded ? (
-                              <>
-                                <FileUp size={14} className="text-[#189C56]" />
-                                <span className="truncate font-semibold text-[#0F2454]">
-                                  {uploaded.name} ({uploaded.sizeKb} KB)
-                                </span>
-                              </>
-                            ) : (
-                              <>
-                                <UploadCloud
-                                  size={14}
-                                  className="text-[#1745C8]"
-                                />
-                                <span>Upload PDF / Scan (optional)</span>
-                              </>
-                            )}
-                            <input
-                              type="file"
-                              accept=".pdf,.jpg,.jpeg,.png"
-                              className="hidden"
-                              onChange={(e) =>
-                                handleFileChange(sec.id, e.target.files)
-                              }
-                            />
-                          </label>
+                          <div className="divide-y divide-slate-100">
+                            {sec.items.map((item, idx) => {
+                              const uploaded = uploads[item.id];
+                              const confirmed = Boolean(attestedDocs[item.id]);
+                              const sponsorRequired =
+                                isSponsored &&
+                                (item.id === "sponsor_letter" ||
+                                  item.id === "sponsor_bank");
+                              const isRequired =
+                                !item.optional || sponsorRequired;
+                              const ready = Boolean(uploaded || confirmed);
 
-                          <button
-                            type="button"
-                            onClick={() => toggleAttest(sec.id)}
-                            className="mt-2.5 flex w-full items-center gap-2 text-left text-[11.5px] font-medium text-[#0F2454]"
-                          >
-                            <span
-                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
-                                confirmed
-                                  ? "border-[#189C56] bg-[#189C56] text-white"
-                                  : "border-slate-300 bg-white"
-                              }`}
-                            >
-                              {confirmed && <Check size={11} strokeWidth={3} />}
-                            </span>
-                            I confirm all {sec.shortTitle} documents are ready
-                          </button>
+                              return (
+                                <div
+                                  key={item.id}
+                                  className={`flex flex-col gap-3 px-4 py-3.5 transition sm:flex-row sm:items-center sm:justify-between ${
+                                    ready
+                                      ? "bg-emerald-50/30"
+                                      : "hover:bg-slate-50/70"
+                                  }`}
+                                >
+                                  <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <span className="text-[12px] font-bold tabular-nums text-[#1745C8]">
+                                        ({idx + 1})
+                                      </span>
+                                      <p className="text-[13px] font-bold text-[#0F2454]">
+                                        {item.title}
+                                      </p>
+                                      <span
+                                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                          isRequired
+                                            ? "bg-[#EEF3FB] text-[#1745C8]"
+                                            : "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
+                                        }`}
+                                      >
+                                        {isRequired ? "Required" : "Optional"}
+                                      </span>
+                                    </div>
+                                    <p className="mt-0.5 text-[11.5px] text-[#5B667A]">
+                                      {item.detail}
+                                    </p>
+                                  </div>
+
+                                  <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+                                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#5B667A] transition hover:border-[#1745C8] hover:text-[#1745C8]">
+                                      {uploaded ? (
+                                        <>
+                                          <FileUp
+                                            size={13}
+                                            className="text-[#189C56]"
+                                          />
+                                          <span className="max-w-[140px] truncate text-[#0F2454]">
+                                            {uploaded.name}
+                                          </span>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <UploadCloud
+                                            size={13}
+                                            className="text-[#1745C8]"
+                                          />
+                                          <span>Upload Scan</span>
+                                        </>
+                                      )}
+                                      <input
+                                        type="file"
+                                        accept=".pdf,.jpg,.jpeg,.png"
+                                        className="hidden"
+                                        onChange={(e) =>
+                                          handleFileChange(
+                                            item.id,
+                                            e.target.files
+                                          )
+                                        }
+                                      />
+                                    </label>
+
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleDocAttest(item.id)}
+                                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
+                                        ready
+                                          ? "border-emerald-200 bg-emerald-50 text-[#189C56]"
+                                          : "border-[#E3E8F2] bg-white text-[#0F2454] hover:border-[#1745C8]"
+                                      }`}
+                                    >
+                                      <span
+                                        className={`flex h-3.5 w-3.5 items-center justify-center rounded border ${
+                                          ready
+                                            ? "border-[#189C56] bg-[#189C56] text-white"
+                                            : "border-slate-300 bg-white"
+                                        }`}
+                                      >
+                                        {ready && (
+                                          <Check size={10} strokeWidth={3} />
+                                        )}
+                                      </span>
+                                      {uploaded
+                                        ? "Uploaded"
+                                        : confirmed
+                                          ? "Ready"
+                                          : "Confirm"}
+                                    </button>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
                         </div>
                       );
                     })}

@@ -4,18 +4,19 @@ import {
   Clock3,
   Euro,
   FileCheck2,
-  GraduationCap,
   Info,
   Plane,
   ShieldPlus,
   Ticket,
+  UserCheck,
 } from "lucide-react";
-import { SCHENGEN_VISA_FEE_EUR, formatEUR } from "../data";
+import { SCHENGEN_VISA_FEE_EUR, formatEUR, getCategoryConfig } from "../data";
 
 const CARD_SHADOW =
   "shadow-[0_1px_2px_rgba(20,32,107,0.04),0_8px_26px_rgba(20,32,107,0.06)]";
 
 export default function RightSidebar({
+  category = "student",
   duration,
   onStartApplication,
   onOpenTrack,
@@ -23,16 +24,18 @@ export default function RightSidebar({
   processingEstimate = "~15 Working Days",
   minInsuranceEur = 30000,
 }) {
+  const activeCategory = getCategoryConfig(category);
+
   const keyRows = [
     {
       icon: Ticket,
       label: "Visa Type",
-      value: "Student Tour (Type C)",
+      value: "Tourist (Type C)",
     },
     {
-      icon: GraduationCap,
-      label: "Eligible Applicants",
-      value: "Cyprus Students Only",
+      icon: UserCheck,
+      label: "Applicant Profile",
+      value: activeCategory.label,
     },
     {
       icon: CalendarDays,
@@ -47,7 +50,7 @@ export default function RightSidebar({
     {
       icon: Euro,
       label: "Official Schengen Fee",
-      value: `${formatEUR(officialFee)} per student`,
+      value: `${formatEUR(officialFee)} per applicant`,
     },
     {
       icon: ShieldPlus,
@@ -59,7 +62,7 @@ export default function RightSidebar({
   return (
     <aside
       className="space-y-[18px] lg:sticky lg:top-[150px]"
-      aria-label="France Student Tour Visa Summary"
+      aria-label="France Tourist Visa Summary"
     >
       {/* Card 1: Planning a Trip to France? (#EEF3FD matching Tripgation) */}
       <div
@@ -74,8 +77,8 @@ export default function RightSidebar({
           </h3>
         </div>
         <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#5C6488]">
-          Let us help you with a smooth France student tour visa process and a
-          hassle-free Schengen travel experience.
+          Smooth France Tourist Visa support for Students, Employees, and
+          Self-Employed residents in Cyprus.
         </p>
         <button
           type="button"
@@ -129,15 +132,15 @@ export default function RightSidebar({
           Start Your France Journey with Confidence
         </h3>
         <p className="mt-2 text-[12.5px] leading-relaxed text-[#5C6488]">
-          Let our visa experts handle your student tour documentation while you
-          look forward to your trip.
+          Let our visa experts handle your documentation while you look forward
+          to your trip to France.
         </p>
         <button
           type="button"
           onClick={onStartApplication}
           className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-[11px] bg-[#FF2045] px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-[#D10F34]"
         >
-          Start Student Application
+          Start Application
           <ArrowRight size={15} />
         </button>
         <button
